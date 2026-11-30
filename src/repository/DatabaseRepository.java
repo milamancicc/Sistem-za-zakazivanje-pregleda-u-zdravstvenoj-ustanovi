@@ -235,6 +235,37 @@ public class DatabaseRepository {
         }
     }
    
+    public List<Grad> pretraziGrad(String kriterijum) throws Exception{
+        try{
+            String query = "SELECT * FROM grad WHERE LOWER(naziv) LIKE ? OR LOWER(zipkod) LIKE ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            String pattern = kriterijum + "%";
+            ps.setString(1, pattern);
+            ps.setString(2, pattern);
+            ResultSet rs = ps.executeQuery();
+            List<Grad> gradovi = new ArrayList<>();
+            while(rs.next()){
+                Grad grad = new Grad();
+                grad.setNaziv(rs.getString("naziv"));
+                grad.setZipkod(rs.getLong("zipkod"));
+                gradovi.add(grad);
+            }
+            return gradovi;
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
     
+    public void ubaciGrad(Grad grad) throws Exception{
+        try{
+            String query = "INSERT INTO grad (zipkod, naziv) VALUES (?,?)";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setLong(1, grad.getZipkod());
+            ps.setString(2, grad.getNaziv());
+            ps.execute();
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
     
 }

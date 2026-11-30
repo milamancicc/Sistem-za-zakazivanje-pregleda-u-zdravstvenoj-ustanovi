@@ -117,4 +117,28 @@ public class Controller {
             throw ex;
         }
     }
+    
+    public List<Grad> pretraziGrad(String kriterijum) throws Exception{
+        try{
+            databaseRepository.connect();
+            List<Grad> gradovi = databaseRepository.pretraziGrad(kriterijum);
+            databaseRepository.disconnect();
+            return gradovi;
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
+    
+    public void ubaciGrad(Grad grad) throws Exception{
+        try{
+            databaseRepository.connect();
+            databaseRepository.ubaciGrad(grad);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
 }
