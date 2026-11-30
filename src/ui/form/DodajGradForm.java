@@ -32,6 +32,7 @@ public class DodajGradForm extends javax.swing.JDialog {
             setTitle("Izmena grada");
             txtNaziv.setText(gradZaIzmenu.getNaziv());
             txtZipkod.setText(String.valueOf(gradZaIzmenu.getZipkod()));
+            btnDodaj.setText("Izmeni");
         }else{
             setTitle("Novi grad");
         }
@@ -56,7 +57,7 @@ public class DodajGradForm extends javax.swing.JDialog {
         jLabel4 = new javax.swing.JLabel();
         txtZipkod = new javax.swing.JTextField();
         jPanel3 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        btnDodaj = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -125,13 +126,13 @@ public class DodajGradForm extends javax.swing.JDialog {
 
         jPanel3.setOpaque(false);
 
-        jButton1.setBackground(new java.awt.Color(51, 153, 255));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Dodaj");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        btnDodaj.setBackground(new java.awt.Color(51, 153, 255));
+        btnDodaj.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnDodaj.setForeground(new java.awt.Color(255, 255, 255));
+        btnDodaj.setText("Dodaj");
+        btnDodaj.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnDodajActionPerformed(evt);
             }
         });
 
@@ -141,14 +142,14 @@ public class DodajGradForm extends javax.swing.JDialog {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnDodaj, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnDodaj, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
@@ -207,28 +208,33 @@ public class DodajGradForm extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnDodajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodajActionPerformed
         // TODO add your handling code here:
         try{
             String naziv = txtNaziv.getText();
             Long zipkod = Long.parseLong(txtZipkod.getText());
             Controller controller = new Controller();
-            Grad grad = new Grad();
-            grad.setNaziv(naziv);
-            grad.setZipkod(zipkod);
-            controller.ubaciGrad(grad);
+            if(gradZaIzmenu == null){
+                Grad grad = new Grad();
+                grad.setNaziv(naziv);
+                grad.setZipkod(zipkod);
+                controller.ubaciGrad(grad);
+            }
+            else{
+                controller.promeniGrad(gradZaIzmenu, naziv, zipkod);
+            }
             uspesnoSacuvano = true;
             this.dispose();
             
         }catch(Exception ex){
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnDodajActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Panel;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton btnDodaj;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;

@@ -268,4 +268,29 @@ public class DatabaseRepository {
         }
     }
     
+    
+    public void promeniGrad(Grad grad, String naziv, Long zipkod) throws Exception{
+        try{
+            String query = "UPDATE grad SET naziv = ?, zipkod = ? WHERE zipkod = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, naziv);
+            ps.setLong(2, zipkod);
+            ps.setLong(3, grad.getZipkod());
+            ps.execute();
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
+    
+    public void obrisiGrad(Grad grad) throws Exception{
+        try{
+            String query = "DELETE FROM grad WHERE zipkod = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setLong(1, grad.getZipkod());
+            ps.execute();
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
+    
 }

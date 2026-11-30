@@ -15,7 +15,7 @@ import javax.swing.table.AbstractTableModel;
 public class GradoviTableModel extends AbstractTableModel {
 
     List<Grad> gradovi;
-    String[] columnNames = {"zipkod", "Naziv grada"};
+    String[] columnNames = {"Zipkod", "Naziv grada"};
     Class[] columnClasses = {Long.class, String.class};
 
     public GradoviTableModel(List<Grad> gradovi) {
@@ -47,7 +47,5 @@ public class GradoviTableModel extends AbstractTableModel {
     public String getColumnName(int column) {
         return columnNames[column];
     }
-    
-    
     
 }

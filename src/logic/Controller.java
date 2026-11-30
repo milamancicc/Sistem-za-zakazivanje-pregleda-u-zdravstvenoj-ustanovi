@@ -141,4 +141,31 @@ public class Controller {
             databaseRepository.disconnect();
         }
     }
+    
+    
+    public void promeniGrad(Grad grad, String naziv, Long zipkod) throws Exception{
+        try{
+            databaseRepository.connect();
+            databaseRepository.promeniGrad(grad, naziv, zipkod);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void obrisiGrad(Grad grad) throws Exception{
+        try{
+            databaseRepository.connect();
+            databaseRepository.obrisiGrad(grad);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
 }
