@@ -217,7 +217,23 @@ public class DatabaseRepository {
         }
     }
     
-    
+    public List<Grad> vratiListuSviGrad() throws Exception{
+        try{
+            String query = "SELECT * FROM grad";
+            Statement statement = connection.createStatement();
+            ResultSet rs = statement.executeQuery(query);
+            List<Grad> gradovi = new ArrayList<>();
+            while(rs.next()){
+                Grad grad = new Grad();
+                grad.setZipkod(rs.getLong("zipkod"));
+                grad.setNaziv(rs.getString("naziv"));
+                gradovi.add(grad);
+            }
+            return gradovi;
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
    
     
     

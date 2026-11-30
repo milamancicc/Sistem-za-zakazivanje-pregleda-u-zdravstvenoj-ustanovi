@@ -5,6 +5,7 @@
 package logic;
 
 import domain.Doktor;
+import domain.Grad;
 import domain.Pacijent;
 import domain.Pregled;
 import domain.StavkaPregleda;
@@ -106,4 +107,14 @@ public class Controller {
         }
     }
     
+    public List<Grad> vratiListuSviGrad() throws Exception{
+        try{
+            databaseRepository.connect();
+            List<Grad> gradovi = databaseRepository.vratiListuSviGrad();
+            databaseRepository.disconnect();
+            return gradovi;
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
 }

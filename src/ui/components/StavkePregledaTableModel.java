@@ -17,8 +17,8 @@ import javax.swing.table.AbstractTableModel;
 public class StavkePregledaTableModel extends AbstractTableModel {
 
     private List<StavkaPregleda> stavkePregleda;
-    private String[] columnNames = {"RB", "Usluga", "Opis", "Trajanje", "Simptomi", "Napomena", "Hitnost", "Obriši"};
-    private Class[] columnClasses = {Long.class, String.class, String.class, int.class, String.class, String.class, Boolean.class, JButton.class};
+    private String[] columnNames = {"RB", "Usluga", "Opis", "Trajanje", "Simptomi", "Napomena", "Hitnost"};
+    private Class[] columnClasses = {Long.class, String.class, String.class, int.class, String.class, String.class, Boolean.class};
 
     public StavkePregledaTableModel(List<StavkaPregleda> stavkePregleda) {
         this.stavkePregleda = stavkePregleda;
@@ -47,7 +47,6 @@ public class StavkePregledaTableModel extends AbstractTableModel {
             case 4 -> stavkaPregleda.getSimptomi();
             case 5 -> stavkaPregleda.getNapomena();
             case 6 -> stavkaPregleda.isHitnost();
-            case 7 -> "Obriši";
             default -> "n/a";
         };
     }

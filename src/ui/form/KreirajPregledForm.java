@@ -95,6 +95,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         tblPanel = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tblStavke = new javax.swing.JTable();
+        btnObrisiStavku = new javax.swing.JButton();
         btnDodajStavku = new javax.swing.JButton();
         infoPanel = new javax.swing.JPanel();
         naslov = new javax.swing.JLabel();
@@ -204,19 +205,37 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         tblStavke.setOpaque(false);
         jScrollPane3.setViewportView(tblStavke);
 
+        btnObrisiStavku.setBackground(new java.awt.Color(51, 153, 255));
+        btnObrisiStavku.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnObrisiStavku.setForeground(new java.awt.Color(255, 255, 255));
+        btnObrisiStavku.setText("Obriši stavku");
+        btnObrisiStavku.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnObrisiStavkuActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout tblPanelLayout = new javax.swing.GroupLayout(tblPanel);
         tblPanel.setLayout(tblPanelLayout);
         tblPanelLayout.setHorizontalGroup(
             tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(tblPanelLayout.createSequentialGroup()
+                .addGap(152, 152, 152)
+                .addComponent(btnObrisiStavku)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 437, Short.MAX_VALUE))
         );
         tblPanelLayout.setVerticalGroup(
             tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 77, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, tblPanelLayout.createSequentialGroup()
+                .addContainerGap(77, Short.MAX_VALUE)
+                .addComponent(btnObrisiStavku)
+                .addGap(14, 14, 14))
             .addGroup(tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 77, Short.MAX_VALUE))
+                .addGroup(tblPanelLayout.createSequentialGroup()
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 53, Short.MAX_VALUE)))
         );
 
         btnDodajStavku.setBackground(new java.awt.Color(51, 153, 255));
@@ -271,7 +290,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
                                 .addComponent(cmbUsluge, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnDodajStavku, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 32, Short.MAX_VALUE))
+                        .addGap(0, 33, Short.MAX_VALUE))
                     .addComponent(tblPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -314,9 +333,9 @@ public class KreirajPregledForm extends javax.swing.JDialog {
                     .addComponent(jLabel6)
                     .addComponent(cmbUsluge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnDodajStavku))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(tblPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(101, 101, 101))
+                .addGap(60, 60, 60))
         );
 
         infoPanel.setOpaque(false);
@@ -358,8 +377,8 @@ public class KreirajPregledForm extends javax.swing.JDialog {
                 .addContainerGap()
                 .addComponent(infoPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(unesiPodatkePanel, javax.swing.GroupLayout.PREFERRED_SIZE, 342, Short.MAX_VALUE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(unesiPodatkePanel, javax.swing.GroupLayout.PREFERRED_SIZE, 372, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -448,11 +467,22 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         fillTable();
     }//GEN-LAST:event_btnDodajStavkuActionPerformed
 
+    private void btnObrisiStavkuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObrisiStavkuActionPerformed
+        // TODO add your handling code here:
+        int red = tblStavke.getSelectedRow();
+        stavkePregleda.remove(red);
+        for(long i = 0; i < stavkePregleda.size(); i++){
+            stavkePregleda.get((int)i).setRb(i+1);
+        }
+        fillTable();
+    }//GEN-LAST:event_btnObrisiStavkuActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Panel;
     private javax.swing.JButton btnDodajStavku;
     private javax.swing.JButton btnObrisi;
+    private javax.swing.JButton btnObrisiStavku;
     private javax.swing.JButton btnSacuvaj;
     private javax.swing.JComboBox<String> cmbPacijenti;
     private javax.swing.JComboBox<String> cmbUsluge;
