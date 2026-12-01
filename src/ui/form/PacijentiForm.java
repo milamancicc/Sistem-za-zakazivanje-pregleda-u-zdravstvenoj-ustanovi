@@ -4,9 +4,16 @@
  */
 package ui.form;
 
+import domain.Grad;
 import domain.Pacijent;
+import domain.Pol;
+import domain.filter.PacijentFilter;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
+import javax.swing.SpinnerNumberModel;
 import logic.Controller;
 import ui.components.PacijentiTableModel;
 
@@ -26,6 +33,15 @@ public class PacijentiForm extends javax.swing.JDialog {
         setTitle("Svi pacijenti");
         setLocationRelativeTo(null);
         initComponents();
+        try {
+            List<Grad> gradovi = new Controller().vratiListuSviGrad();
+            DefaultComboBoxModel cmbModel = new DefaultComboBoxModel();
+            cmbModel.addAll(gradovi);
+            cmbGradovi.setModel(cmbModel);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+        }
+        
         fillTable();
     }
 
@@ -41,10 +57,26 @@ public class PacijentiForm extends javax.swing.JDialog {
         Panel = new javax.swing.JPanel();
         infoPanel = new javax.swing.JPanel();
         naslovPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        txtPretraga = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        cmbPol = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        spinOd = new javax.swing.JSpinner();
+        jLabel5 = new javax.swing.JLabel();
+        spinDo = new javax.swing.JSpinner();
+        jButton1 = new javax.swing.JButton();
+        jLabel6 = new javax.swing.JLabel();
+        cmbGradovi = new javax.swing.JComboBox<>();
+        btnPrikaziSve = new javax.swing.JButton();
         tblPanel = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPacijenti = new javax.swing.JTable();
         btnPanel = new javax.swing.JPanel();
+        btnDodaj = new javax.swing.JButton();
+        btnIzmeni = new javax.swing.JButton();
+        btnObrisi = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -54,15 +86,124 @@ public class PacijentiForm extends javax.swing.JDialog {
 
         naslovPanel.setOpaque(false);
 
+        jLabel1.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        jLabel1.setText("Pretraga:");
+
+        jLabel2.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        jLabel2.setText("Pol");
+
+        cmbPol.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        cmbPol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Svi", "Muški", "Ženski" }));
+
+        jLabel3.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        jLabel3.setText("Starost");
+
+        jLabel4.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        jLabel4.setText("Od:");
+
+        spinOd.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        spinOd.setModel(new javax.swing.SpinnerNumberModel(0, 0, 120, 1));
+
+        jLabel5.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        jLabel5.setText("Do:");
+
+        spinDo.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        spinDo.setModel(new javax.swing.SpinnerNumberModel(120, 0, 120, 1));
+        spinDo.setVerifyInputWhenFocusTarget(false);
+
+        jButton1.setBackground(new java.awt.Color(51, 153, 255));
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("Pretraži");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        jLabel6.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        jLabel6.setText("Grad");
+
+        cmbGradovi.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        cmbGradovi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbGradovi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmbGradoviActionPerformed(evt);
+            }
+        });
+
+        btnPrikaziSve.setBackground(new java.awt.Color(51, 153, 255));
+        btnPrikaziSve.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnPrikaziSve.setForeground(new java.awt.Color(255, 255, 255));
+        btnPrikaziSve.setText("Prikaži sve");
+        btnPrikaziSve.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPrikaziSveActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout naslovPanelLayout = new javax.swing.GroupLayout(naslovPanel);
         naslovPanel.setLayout(naslovPanelLayout);
         naslovPanelLayout.setHorizontalGroup(
             naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(naslovPanelLayout.createSequentialGroup()
+                .addGroup(naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(naslovPanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtPretraga, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(cmbPol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(spinOd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(spinDo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(cmbGradovi, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(naslovPanelLayout.createSequentialGroup()
+                        .addGap(255, 255, 255)
+                        .addComponent(jLabel2)
+                        .addGap(127, 127, 127)
+                        .addComponent(jLabel3)
+                        .addGap(126, 126, 126)
+                        .addComponent(jLabel6)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)))
+                .addGap(18, 18, 18)
+                .addGroup(naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnPrikaziSve, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         naslovPanelLayout.setVerticalGroup(
             naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 78, Short.MAX_VALUE)
+            .addGroup(naslovPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(naslovPanelLayout.createSequentialGroup()
+                        .addGroup(naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel6))
+                        .addGap(6, 6, 6)
+                        .addGroup(naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel1)
+                            .addComponent(txtPretraga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbPol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4)
+                            .addComponent(spinOd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel5)
+                            .addComponent(spinDo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbGradovi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(naslovPanelLayout.createSequentialGroup()
+                        .addComponent(jButton1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnPrikaziSve)))
+                .addContainerGap(9, Short.MAX_VALUE))
         );
 
         tblPanel.setOpaque(false);
@@ -84,24 +225,67 @@ public class PacijentiForm extends javax.swing.JDialog {
         tblPanel.setLayout(tblPanelLayout);
         tblPanelLayout.setHorizontalGroup(
             tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 387, Short.MAX_VALUE)
+            .addComponent(jScrollPane1)
         );
         tblPanelLayout.setVerticalGroup(
             tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 164, Short.MAX_VALUE)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 156, Short.MAX_VALUE)
         );
 
         btnPanel.setOpaque(false);
+
+        btnDodaj.setBackground(new java.awt.Color(51, 153, 255));
+        btnDodaj.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnDodaj.setForeground(new java.awt.Color(255, 255, 255));
+        btnDodaj.setText("Dodaj");
+        btnDodaj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDodajActionPerformed(evt);
+            }
+        });
+
+        btnIzmeni.setBackground(new java.awt.Color(51, 153, 255));
+        btnIzmeni.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnIzmeni.setForeground(new java.awt.Color(255, 255, 255));
+        btnIzmeni.setText("Izmeni");
+        btnIzmeni.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIzmeniActionPerformed(evt);
+            }
+        });
+
+        btnObrisi.setBackground(new java.awt.Color(51, 153, 255));
+        btnObrisi.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnObrisi.setForeground(new java.awt.Color(255, 255, 255));
+        btnObrisi.setText("Obriši");
+        btnObrisi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnObrisiActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout btnPanelLayout = new javax.swing.GroupLayout(btnPanel);
         btnPanel.setLayout(btnPanelLayout);
         btnPanelLayout.setHorizontalGroup(
             btnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(btnPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnDodaj, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnIzmeni, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnObrisi, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         btnPanelLayout.setVerticalGroup(
             btnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 60, Short.MAX_VALUE)
+            .addGroup(btnPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(btnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnDodaj, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnIzmeni, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE)
+                    .addComponent(btnObrisi, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout infoPanelLayout = new javax.swing.GroupLayout(infoPanel);
@@ -125,7 +309,7 @@ public class PacijentiForm extends javax.swing.JDialog {
                 .addComponent(tblPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout PanelLayout = new javax.swing.GroupLayout(Panel);
@@ -159,16 +343,82 @@ public class PacijentiForm extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:        
+        PacijentFilter filter = new PacijentFilter();
+        filter.setTekst(txtPretraga.getText().trim());
+        filter.setPol(cmbPol.getSelectedItem() != null ? cmbPol.getSelectedItem().toString() : null);
+        filter.setZipkod(cmbGradovi.getSelectedItem() != null ? cmbGradovi.getSelectedItem().toString().split(",")[0] : null);
+        filter.setGodineOd((int) spinOd.getValue());
+        filter.setGodineDo((int) spinDo.getValue());
+        
+        try {
+            pacijenti = new Controller().vratiListuPacijent(filter);
+            tblPacijenti.setModel(new PacijentiTableModel(pacijenti));
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void cmbGradoviActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbGradoviActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbGradoviActionPerformed
+
+    private void btnPrikaziSveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrikaziSveActionPerformed
+        // TODO add your handling code here:
+        txtPretraga.setText("");
+        cmbPol.setSelectedIndex(0);
+        spinOd.setValue(0);
+        spinDo.setValue(120);
+        cmbGradovi.setSelectedIndex(-1);
+        fillTable();
+    }//GEN-LAST:event_btnPrikaziSveActionPerformed
+
+    private void btnDodajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodajActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDodajActionPerformed
+
+    private void btnIzmeniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIzmeniActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnIzmeniActionPerformed
+
+    private void btnObrisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObrisiActionPerformed
+        // TODO add your handling code here:
+        Pacijent pacijent = ((PacijentiTableModel)tblPacijenti.getModel()).getPacijent(tblPacijenti.getSelectedRow());
+        try{
+            new Controller().obrisiPacijent(pacijent);
+        }catch(Exception ex){
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+        }
+        fillTable();
+    }//GEN-LAST:event_btnObrisiActionPerformed
+
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Panel;
+    private javax.swing.JButton btnDodaj;
+    private javax.swing.JButton btnIzmeni;
+    private javax.swing.JButton btnObrisi;
     private javax.swing.JPanel btnPanel;
+    private javax.swing.JButton btnPrikaziSve;
+    private javax.swing.JComboBox<String> cmbGradovi;
+    private javax.swing.JComboBox<String> cmbPol;
     private javax.swing.JPanel infoPanel;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPanel naslovPanel;
+    private javax.swing.JSpinner spinDo;
+    private javax.swing.JSpinner spinOd;
     private javax.swing.JTable tblPacijenti;
     private javax.swing.JPanel tblPanel;
+    private javax.swing.JTextField txtPretraga;
     // End of variables declaration//GEN-END:variables
 
     private void fillTable() {

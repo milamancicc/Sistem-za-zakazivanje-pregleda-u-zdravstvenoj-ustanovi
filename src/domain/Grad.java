@@ -31,6 +31,14 @@ public class Grad {
         this.naziv = naziv;
     }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(zipkod);
+        sb.append(", ").append(naziv);
+        return sb.toString();
+    }
+
     
     
 }

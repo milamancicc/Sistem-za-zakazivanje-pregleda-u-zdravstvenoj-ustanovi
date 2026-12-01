@@ -62,5 +62,7 @@ public class PacijentiTableModel extends AbstractTableModel {
     }
     
     
-    
+    public Pacijent getPacijent(int row){
+        return pacijenti.get(row);
+    }
 }

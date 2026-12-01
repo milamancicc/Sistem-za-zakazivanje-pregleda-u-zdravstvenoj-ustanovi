@@ -10,6 +10,7 @@ import domain.Pol;
 import domain.Pregled;
 import domain.StavkaPregleda;
 import domain.Usluga;
+import domain.filter.PacijentFilter;
 import java.io.IOException;
 import java.sql.*;
 import java.time.LocalDate;
@@ -293,4 +294,64 @@ public class DatabaseRepository {
         }
     }
     
+    
+    public List<Pacijent> vratiListuPacijent(PacijentFilter filter) throws Exception{
+        try{
+            String query = "SELECT * FROM pacijent INNER JOIN grad ON pacijent.zipkod = grad.zipkod WHERE "
+                    + "(? IS NULL OR "
+                    + "CAST(pacijent.idPacijenta AS CHAR) LIKE ? OR "
+                    + "LOWER(pacijent.ime) LIKE ? OR "
+                    + "LOWER(pacijent.prezime) LIKE ?) AND "
+                    + "(? IS NULL OR CAST(grad.zipkod AS CHAR) LIKE ?) "
+                    + "AND (? IS NULL OR pacijent.pol = ?) AND "
+                    + "pacijent.godine >= ? AND "
+                    + "pacijent.godine <= ?";
+            String kriterijum = (filter.getTekst() == null) ? null : (filter.getTekst() + "%");
+            String zipkod = (filter.getZipkod() == null) ? null : (filter.getZipkod() + "%");
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, kriterijum);
+            ps.setString(2, kriterijum);
+            ps.setString(3, kriterijum);
+            ps.setString(4, kriterijum);
+            ps.setString(5, zipkod);
+            ps.setString(6, zipkod);
+            ps.setString(7, filter.getPol());
+            ps.setString(8, filter.getPol());
+            ps.setInt(9, filter.getGodineOd());
+            ps.setInt(10, filter.getGodineDo());
+            
+            ResultSet rs = ps.executeQuery();
+            List<Pacijent> pacijenti = new ArrayList<>();
+            while(rs.next()){
+                Pacijent p = new Pacijent();
+                p.setIdPacijenta(rs.getLong("idPacijenta"));
+                p.setIme(rs.getString("ime"));
+                p.setPrezime(rs.getString("prezime"));
+                p.setDatumRodjenja(rs.getDate("datumRodjenja").toLocalDate());
+                p.setGodine(rs.getInt("godine"));
+                Grad grad = new Grad();
+                grad.setNaziv(rs.getString("naziv"));
+                grad.setZipkod(rs.getLong("zipkod"));
+                p.setGrad(grad);
+                p.setKontakt(rs.getString("kontakt"));
+                p.setPol(Pol.valueOf(rs.getString("pol")));
+                pacijenti.add(p);
+            }
+            return pacijenti;
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
+    
+    
+    public void obrisiPacijent(Pacijent pacijent) throws Exception{
+        try{
+            String query = "DELETE FROM pacijent WHERE idPacijenta = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setLong(1, pacijent.getIdPacijenta());
+            ps.execute();
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
 }

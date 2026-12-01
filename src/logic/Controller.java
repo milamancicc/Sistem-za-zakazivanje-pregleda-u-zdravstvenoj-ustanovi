@@ -10,6 +10,7 @@ import domain.Pacijent;
 import domain.Pregled;
 import domain.StavkaPregleda;
 import domain.Usluga;
+import domain.filter.PacijentFilter;
 import java.util.List;
 import repository.DatabaseRepository;
 
@@ -160,6 +161,46 @@ public class Controller {
         try{
             databaseRepository.connect();
             databaseRepository.obrisiGrad(grad);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    
+    public List<Pacijent> vratiListuPacijent(PacijentFilter filter) throws Exception{
+        try{
+            databaseRepository.connect();
+            
+            if(filter.getTekst() == null || filter.getTekst().isEmpty()){
+                filter.setTekst(null);
+            }
+            
+            if(filter.getZipkod() == null || filter.getZipkod().isEmpty())
+                filter.setZipkod(null);
+            
+            if(filter.getPol() == null || filter.getPol().equalsIgnoreCase("svi") || filter.getPol().isEmpty())
+                filter.setPol(null);
+            
+            if(filter.getGodineOd() > filter.getGodineDo()){
+                throw new Exception("Neispravan unos godina starosti.");
+            }
+            
+            List<Pacijent> pacijenti = databaseRepository.vratiListuPacijent(filter);
+            databaseRepository.disconnect();
+            return pacijenti;
+        }catch(Exception ex){
+            throw ex;
+        }
+    }
+    
+    public void obrisiPacijent(Pacijent pacijent) throws Exception{
+        try{
+            databaseRepository.connect();
+            databaseRepository.obrisiPacijent(pacijent);
             databaseRepository.commit();
         }catch(Exception ex){
             databaseRepository.rollback();
