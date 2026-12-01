@@ -8,12 +8,14 @@ import domain.Grad;
 import domain.Pacijent;
 import domain.Pol;
 import domain.filter.PacijentFilter;
+import java.awt.BorderLayout;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.border.Border;
 import logic.Controller;
 import ui.components.PacijentiTableModel;
 
@@ -41,7 +43,6 @@ public class PacijentiForm extends javax.swing.JDialog {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
         }
-        
         fillTable();
     }
 
@@ -77,6 +78,7 @@ public class PacijentiForm extends javax.swing.JDialog {
         btnDodaj = new javax.swing.JButton();
         btnIzmeni = new javax.swing.JButton();
         btnObrisi = new javax.swing.JButton();
+        btnDetalji = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -264,6 +266,16 @@ public class PacijentiForm extends javax.swing.JDialog {
             }
         });
 
+        btnDetalji.setBackground(new java.awt.Color(51, 153, 255));
+        btnDetalji.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnDetalji.setForeground(new java.awt.Color(255, 255, 255));
+        btnDetalji.setText("Detalji");
+        btnDetalji.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDetaljiActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout btnPanelLayout = new javax.swing.GroupLayout(btnPanel);
         btnPanel.setLayout(btnPanelLayout);
         btnPanelLayout.setHorizontalGroup(
@@ -275,6 +287,8 @@ public class PacijentiForm extends javax.swing.JDialog {
                 .addComponent(btnIzmeni, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnObrisi, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnDetalji, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         btnPanelLayout.setVerticalGroup(
@@ -284,7 +298,8 @@ public class PacijentiForm extends javax.swing.JDialog {
                 .addGroup(btnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnDodaj, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnIzmeni, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE)
-                    .addComponent(btnObrisi, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE))
+                    .addComponent(btnObrisi, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE)
+                    .addComponent(btnDetalji, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -384,6 +399,10 @@ public class PacijentiForm extends javax.swing.JDialog {
 
     private void btnObrisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObrisiActionPerformed
         // TODO add your handling code here:
+        if(tblPacijenti.getSelectedRow() == -1){
+            JOptionPane.showMessageDialog(this, "Nije izabran pacijent za brisanje", "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         Pacijent pacijent = ((PacijentiTableModel)tblPacijenti.getModel()).getPacijent(tblPacijenti.getSelectedRow());
         try{
             new Controller().obrisiPacijent(pacijent);
@@ -393,10 +412,21 @@ public class PacijentiForm extends javax.swing.JDialog {
         fillTable();
     }//GEN-LAST:event_btnObrisiActionPerformed
 
+    private void btnDetaljiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDetaljiActionPerformed
+        // TODO add your handling code here:
+        if(tblPacijenti.getSelectedRow() == -1){
+            JOptionPane.showMessageDialog(this, "Nije izabran pacijent za prikaz detalja", "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        Pacijent pacijent = ((PacijentiTableModel) tblPacijenti.getModel()).getPacijent(tblPacijenti.getSelectedRow());
+        new PacijentDetaljiForm(this, rootPaneCheckingEnabled, pacijent).setVisible(true);
+    }//GEN-LAST:event_btnDetaljiActionPerformed
+
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Panel;
+    private javax.swing.JButton btnDetalji;
     private javax.swing.JButton btnDodaj;
     private javax.swing.JButton btnIzmeni;
     private javax.swing.JButton btnObrisi;
