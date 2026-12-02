@@ -14,7 +14,6 @@ import domain.filter.PacijentFilter;
 import java.io.IOException;
 import java.sql.*;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -85,14 +84,14 @@ public class DatabaseRepository {
             }
             return null;
         }catch(Exception ex){
-            throw ex;
+            throw new Exception("Greška prilikom čitanja podataka iz baze.");
         }
     }
     
     
     public List<Pregled> vratiListuPregled(Doktor doktor) throws Exception{
         try{
-            String query = "SELECT * FROM pregled p INNER JOIN pacijent pa ON p.idPacijenta = pa.idPacijenta WHERE idDoktora = ?";
+            String query = "SELECT * FROM pregled p INNER JOIN pacijent pa ON p.idPacijenta = pa.idPacijenta WHERE p.idDoktora = ?";
             PreparedStatement ps = connection.prepareStatement(query);
             ps.setLong(1, doktor.getIdDoktora());
             ResultSet rs = ps.executeQuery();
@@ -100,14 +99,17 @@ public class DatabaseRepository {
             while(rs.next()){
                 Pregled p = new Pregled();
                 p.setIdPregleda(rs.getLong("idPregleda"));
-                LocalDate datum = rs.getDate("datumIVreme").toLocalDate();
-                LocalTime vreme = rs.getTime("datumIVreme").toLocalTime();
-                p.setDatumIVreme(LocalDateTime.of(datum.getYear(), datum.getMonth(), datum.getDayOfMonth(), vreme.getHour(), vreme.getMinute()));
+                
+                Timestamp ts = rs.getTimestamp("datumIVreme");
+                if(ts != null)
+                    p.setDatumIVreme(ts.toLocalDateTime());
+                
                 p.setOznakaOrdinacije(rs.getString("oznakaOrdinacije"));
                 p.setBrojUsluga(rs.getInt("brojUsluga"));
                 p.setUkupnoTrajanje(rs.getInt("ukupnoTrajanje"));
                 p.setNapomena(rs.getString("napomena"));
                 p.setDoktor(doktor);
+                
                 Pacijent pacijent = new Pacijent();
                 pacijent.setIdPacijenta(rs.getLong("idPacijenta"));
                 pacijent.setIme(rs.getString("ime"));
@@ -117,12 +119,13 @@ public class DatabaseRepository {
                 pacijent.setGodine(rs.getInt("godine"));
                 pacijent.setKontakt(rs.getString("kontakt"));
                 pacijent.setGodine(rs.getInt("godine"));
+                
                 p.setPacijent(pacijent);
                 pregledi.add(p);
             }
             return pregledi;
         }catch(Exception ex){
-            throw ex;
+            throw new Exception("Greška prilikom učitavanja liste pregleda iz baze.");
         }
     }
     

@@ -5,14 +5,14 @@
 package ui.form;
 
 import domain.Doktor;
-import java.awt.BorderLayout;
-import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.awt.Insets;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import javax.swing.border.EmptyBorder;
 import logic.Controller;
 
 /**
@@ -22,17 +22,14 @@ import logic.Controller;
 public class LoginForm extends javax.swing.JFrame {
 
     private final char defaultEchoChar;
+    private final Controller controller = Controller.getInstance();
     /**
      * Creates new form LoginForm
      */
     public LoginForm() {
         initComponents();
-        setTitle("Prijava na sistem");
-        setLocationRelativeTo(null);
-        getContentPane().setLayout(new BorderLayout());
-        getContentPane().add(Panel, BorderLayout.CENTER);
-        Panel.setLayout(new GridBagLayout());
-        setSize(540, 500);
+        organization();
+        
         defaultEchoChar = txtLozinka.getEchoChar();
     }
 
@@ -45,47 +42,130 @@ public class LoginForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Panel = new javax.swing.JPanel();
-        InnerPanel = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        txtKorisnickoIme = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
+        panel = new javax.swing.JPanel();
+        innerPanel = new javax.swing.JPanel();
+        buttonPanel = new javax.swing.JPanel();
         btnPrijava = new javax.swing.JButton();
+        btnOtkazi = new javax.swing.JButton();
+        naslovPanel = new javax.swing.JPanel();
+        lblNaslov = new javax.swing.JLabel();
+        loginPanel = new javax.swing.JPanel();
+        lblLozinka = new javax.swing.JLabel();
         txtLozinka = new javax.swing.JPasswordField();
+        txtKorisnickoIme = new javax.swing.JTextField();
+        lblKorisnickoIme = new javax.swing.JLabel();
+        prikaziLozinkuPanel = new javax.swing.JPanel();
         chkPrikazi = new javax.swing.JCheckBox();
         jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        Panel.setBackground(new java.awt.Color(15, 23, 42));
-        Panel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        Panel.setForeground(new java.awt.Color(255, 255, 255));
+        panel.setBackground(new java.awt.Color(15, 23, 42));
+        panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 24, 20, 24));
+        panel.setForeground(new java.awt.Color(255, 255, 255));
+        panel.setPreferredSize(new java.awt.Dimension(420, 320));
 
-        InnerPanel.setBackground(new java.awt.Color(255, 255, 255));
+        innerPanel.setBackground(new java.awt.Color(255, 255, 255));
+        innerPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 1, 15));
+        innerPanel.setMaximumSize(new java.awt.Dimension(420, 420));
+        innerPanel.setPreferredSize(new java.awt.Dimension(420, 420));
 
-        jLabel1.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("Prijava na sistem");
-
-        jLabel2.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
-        jLabel2.setText("Korisničko ime");
-
-        txtKorisnickoIme.setOpaque(true);
-
-        jLabel3.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
-        jLabel3.setText("Lozinka");
+        buttonPanel.setOpaque(false);
+        buttonPanel.setPreferredSize(new java.awt.Dimension(338, 50));
 
         btnPrijava.setBackground(new java.awt.Color(51, 153, 255));
         btnPrijava.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
         btnPrijava.setForeground(new java.awt.Color(255, 255, 255));
         btnPrijava.setText("Prijavi se");
+        btnPrijava.setMaximumSize(new java.awt.Dimension(130, 38));
+        btnPrijava.setMinimumSize(new java.awt.Dimension(130, 38));
         btnPrijava.setOpaque(true);
+        btnPrijava.setPreferredSize(new java.awt.Dimension(130, 38));
         btnPrijava.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnPrijavaActionPerformed(evt);
             }
         });
+
+        btnOtkazi.setBackground(new java.awt.Color(51, 153, 255));
+        btnOtkazi.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        btnOtkazi.setForeground(new java.awt.Color(255, 255, 255));
+        btnOtkazi.setText("Otkaži");
+        btnOtkazi.setMaximumSize(new java.awt.Dimension(130, 38));
+        btnOtkazi.setMinimumSize(new java.awt.Dimension(130, 38));
+        btnOtkazi.setOpaque(true);
+        btnOtkazi.setPreferredSize(new java.awt.Dimension(130, 38));
+        btnOtkazi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnOtkaziActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout buttonPanelLayout = new javax.swing.GroupLayout(buttonPanel);
+        buttonPanel.setLayout(buttonPanelLayout);
+        buttonPanelLayout.setHorizontalGroup(
+            buttonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(buttonPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnPrijava, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                .addComponent(btnOtkazi, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        buttonPanelLayout.setVerticalGroup(
+            buttonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(buttonPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(buttonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnPrijava, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnOtkazi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+
+        naslovPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        naslovPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45));
+        naslovPanel.setOpaque(false);
+
+        lblNaslov.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
+        lblNaslov.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNaslov.setText("Prijava na sistem");
+
+        javax.swing.GroupLayout naslovPanelLayout = new javax.swing.GroupLayout(naslovPanel);
+        naslovPanel.setLayout(naslovPanelLayout);
+        naslovPanelLayout.setHorizontalGroup(
+            naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(naslovPanelLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(lblNaslov, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        naslovPanelLayout.setVerticalGroup(
+            naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(naslovPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblNaslov, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        loginPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 0, 18, 0));
+        loginPanel.setOpaque(false);
+
+        lblLozinka.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        lblLozinka.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblLozinka.setText("Lozinka");
+
+        txtLozinka.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        txtLozinka.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+
+        txtKorisnickoIme.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        txtKorisnickoIme.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        txtKorisnickoIme.setOpaque(true);
+
+        lblKorisnickoIme.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        lblKorisnickoIme.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblKorisnickoIme.setText("Korisničko ime");
+
+        prikaziLozinkuPanel.setOpaque(false);
 
         chkPrikazi.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         chkPrikazi.setMaximumSize(new java.awt.Dimension(20, 20));
@@ -100,77 +180,110 @@ public class LoginForm extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Arial Narrow", 0, 13)); // NOI18N
         jLabel4.setText("Prikaži lozinku");
 
-        javax.swing.GroupLayout InnerPanelLayout = new javax.swing.GroupLayout(InnerPanel);
-        InnerPanel.setLayout(InnerPanelLayout);
-        InnerPanelLayout.setHorizontalGroup(
-            InnerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, InnerPanelLayout.createSequentialGroup()
-                .addContainerGap(103, Short.MAX_VALUE)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(81, 81, 81))
-            .addGroup(InnerPanelLayout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addGroup(InnerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(InnerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(btnPrijava, javax.swing.GroupLayout.DEFAULT_SIZE, 294, Short.MAX_VALUE)
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtKorisnickoIme)
-                        .addComponent(txtLozinka))
-                    .addGroup(InnerPanelLayout.createSequentialGroup()
-                        .addComponent(chkPrikazi, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        InnerPanelLayout.setVerticalGroup(
-            InnerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(InnerPanelLayout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+        javax.swing.GroupLayout prikaziLozinkuPanelLayout = new javax.swing.GroupLayout(prikaziLozinkuPanel);
+        prikaziLozinkuPanel.setLayout(prikaziLozinkuPanelLayout);
+        prikaziLozinkuPanelLayout.setHorizontalGroup(
+            prikaziLozinkuPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(prikaziLozinkuPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(chkPrikazi, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        prikaziLozinkuPanelLayout.setVerticalGroup(
+            prikaziLozinkuPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(prikaziLozinkuPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(prikaziLozinkuPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(chkPrikazi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout loginPanelLayout = new javax.swing.GroupLayout(loginPanel);
+        loginPanel.setLayout(loginPanelLayout);
+        loginPanelLayout.setHorizontalGroup(
+            loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(loginPanelLayout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addGroup(loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtLozinka)
+                    .addComponent(txtKorisnickoIme)
+                    .addGroup(loginPanelLayout.createSequentialGroup()
+                        .addGroup(loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(prikaziLozinkuPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblLozinka, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblKorisnickoIme, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        loginPanelLayout.setVerticalGroup(
+            loginPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(loginPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblKorisnickoIme)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtKorisnickoIme, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel3)
+                .addComponent(lblLozinka)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtLozinka, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(InnerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(chkPrikazi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnPrijava)
-                .addGap(14, 14, 14))
+                .addComponent(prikaziLozinkuPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
-        javax.swing.GroupLayout PanelLayout = new javax.swing.GroupLayout(Panel);
-        Panel.setLayout(PanelLayout);
-        PanelLayout.setHorizontalGroup(
-            PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelLayout.createSequentialGroup()
-                .addGap(39, 39, 39)
-                .addComponent(InnerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(21, Short.MAX_VALUE))
+        javax.swing.GroupLayout innerPanelLayout = new javax.swing.GroupLayout(innerPanel);
+        innerPanel.setLayout(innerPanelLayout);
+        innerPanelLayout.setHorizontalGroup(
+            innerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(innerPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(innerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(naslovPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(loginPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(buttonPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 334, Short.MAX_VALUE))
+                .addContainerGap())
         );
-        PanelLayout.setVerticalGroup(
-            PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelLayout.createSequentialGroup()
-                .addContainerGap(31, Short.MAX_VALUE)
-                .addComponent(InnerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(35, 35, 35))
+        innerPanelLayout.setVerticalGroup(
+            innerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(innerPanelLayout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(naslovPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(loginPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 174, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(buttonPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
+        panel.setLayout(panelLayout);
+        panelLayout.setHorizontalGroup(
+            panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(innerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 376, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        panelLayout.setVerticalGroup(
+            panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(innerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 322, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(panel, javax.swing.GroupLayout.DEFAULT_SIZE, 436, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(panel, javax.swing.GroupLayout.DEFAULT_SIZE, 374, Short.MAX_VALUE)
         );
 
         pack();
@@ -183,30 +296,117 @@ public class LoginForm extends javax.swing.JFrame {
 
     private void btnPrijavaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrijavaActionPerformed
         // TODO add your handling code here:
-        String korisnickoIme = txtKorisnickoIme.getText();
+        String korisnickoIme = txtKorisnickoIme.getText().trim();
         String lozinka = new String(txtLozinka.getPassword());
-        Controller controller = new Controller();
         try {
             Doktor doktor = controller.prijaviDoktor(korisnickoIme, lozinka);
-            this.dispose();
+            JOptionPane.showMessageDialog(this, "Dobrodošli, dr " + doktor.getIme() + " " + doktor.getPrezime(), "Uspešna prijava", JOptionPane.INFORMATION_MESSAGE);
+            dispose();
             new MainForm(doktor).setVisible(true);
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(InnerPanel, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(innerPanel, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnPrijavaActionPerformed
 
+    private void btnOtkaziActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOtkaziActionPerformed
+        // TODO add your handling code here:
+        txtKorisnickoIme.setText("");
+        txtLozinka.setText("");
+    }//GEN-LAST:event_btnOtkaziActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel InnerPanel;
-    private javax.swing.JPanel Panel;
+    private javax.swing.JButton btnOtkazi;
     private javax.swing.JButton btnPrijava;
+    private javax.swing.JPanel buttonPanel;
     private javax.swing.JCheckBox chkPrikazi;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
+    private javax.swing.JPanel innerPanel;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel lblKorisnickoIme;
+    private javax.swing.JLabel lblLozinka;
+    private javax.swing.JLabel lblNaslov;
+    private javax.swing.JPanel loginPanel;
+    private javax.swing.JPanel naslovPanel;
+    private javax.swing.JPanel panel;
+    private javax.swing.JPanel prikaziLozinkuPanel;
     private javax.swing.JTextField txtKorisnickoIme;
     private javax.swing.JPasswordField txtLozinka;
     // End of variables declaration//GEN-END:variables
+
+    private void organization() {
+        setTitle("Prijava na sistem");
+        setLocationRelativeTo(null);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
+        
+        panel.removeAll();
+        panel.setLayout(new GridBagLayout());
+        
+        innerPanel.removeAll();
+        innerPanel.setLayout(new GridBagLayout());
+        
+        naslovPanel.removeAll();
+        naslovPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+        naslovPanel.add(lblNaslov);
+        
+        loginPanel.removeAll();
+        loginPanel.setLayout(new GridBagLayout());
+        
+        GridBagConstraints lgbc = new GridBagConstraints();
+        lgbc.gridx = 0;
+        lgbc.weightx = 1.0;
+        lgbc.fill = GridBagConstraints.HORIZONTAL;
+        lgbc.anchor = GridBagConstraints.WEST;
+        
+        lgbc.gridy = 0;
+        lgbc.insets = new Insets(0, 0, 4, 0);
+        loginPanel.add(lblKorisnickoIme, lgbc);
+        
+        txtKorisnickoIme.setPreferredSize(new Dimension(320, 34));
+        lgbc.gridy = 1;
+        lgbc.insets = new Insets(0, 0, 12, 0);
+        loginPanel.add(txtKorisnickoIme, lgbc);
+        
+        lgbc.gridy = 2;
+        lgbc.insets = new Insets(0, 0, 4, 0);
+        loginPanel.add(lblLozinka, lgbc);
+
+        txtLozinka.setPreferredSize(new Dimension(320, 34));
+        lgbc.gridy = 3;
+        lgbc.insets = new Insets(0, 0, 8, 0);
+        loginPanel.add(txtLozinka, lgbc);
+        
+        prikaziLozinkuPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        lgbc.gridy = 4;
+        lgbc.insets = new Insets(0, 0, 0, 0);
+        loginPanel.add(prikaziLozinkuPanel, lgbc);
+        
+        buttonPanel.removeAll();
+        buttonPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        
+        buttonPanel.add(btnPrijava);
+        buttonPanel.add(btnOtkazi);
+        
+        GridBagConstraints igbc = new GridBagConstraints();
+        igbc.gridx = 0;
+        igbc.weightx = 1.0;
+        igbc.fill = GridBagConstraints.HORIZONTAL;
+        igbc.weighty = 0;
+
+        igbc.gridy = 0;
+        igbc.insets = new Insets(0, 0, 10, 0);
+        innerPanel.add(naslovPanel, igbc);
+
+        igbc.gridy = 1;
+        igbc.insets = new Insets(0, 0, 12, 0);
+        innerPanel.add(loginPanel, igbc);
+        
+        igbc.gridy = 2;
+        igbc.fill = GridBagConstraints.HORIZONTAL;
+        igbc.insets = new Insets(4, 0, 0, 0);
+        innerPanel.add(buttonPanel, igbc);
+        
+        panel.add(innerPanel, new GridBagConstraints());
+        setContentPane(panel);
+    }
 
 }

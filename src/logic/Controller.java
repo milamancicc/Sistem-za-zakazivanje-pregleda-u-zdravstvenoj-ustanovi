@@ -20,22 +20,27 @@ import repository.DatabaseRepository;
  */
 public class Controller {
     private DatabaseRepository databaseRepository;
+    private static Controller instance;
 
     public Controller() {
         databaseRepository = new DatabaseRepository();
     }
     
-    
+    public static Controller getInstance(){
+        if(instance == null)
+            return new Controller();
+        return instance;
+    }
     
     public Doktor prijaviDoktor(String korisnickoIme, String lozinka) throws Exception{
-        try{
-            databaseRepository.connect();
-            Doktor doktor = databaseRepository.prijaviDoktor(korisnickoIme);
-            databaseRepository.disconnect();
-            if(korisnickoIme == null || korisnickoIme.isEmpty())
+        if(korisnickoIme == null || korisnickoIme.isEmpty())
                 throw new Exception("Nije uneto korisničko ime.");
             if(lozinka == null || lozinka.isEmpty())
                 throw new Exception("Nije uneta lozinka.");
+        try{
+            databaseRepository.connect();
+            Doktor doktor = databaseRepository.prijaviDoktor(korisnickoIme);
+            
             if(doktor == null){
                 throw new Exception("Ne postoji doktor sa korisnickim imenom: " + korisnickoIme);            
             }
@@ -43,8 +48,11 @@ public class Controller {
                 throw new Exception("Netačna lozinka.");
             }
             return doktor;
-        }catch(Exception ex){
-            throw ex;
+        }finally{
+            try{
+                databaseRepository.disconnect();
+            }catch(Exception ex){
+            }
         }
         
     }
@@ -52,11 +60,12 @@ public class Controller {
     public List<Pregled> vratiListuPregled(Doktor doktor) throws Exception{
         try{
             databaseRepository.connect();
-            List<Pregled> pregledi = databaseRepository.vratiListuPregled(doktor);
-            databaseRepository.disconnect();
-            return pregledi;
-        }catch(Exception ex){
-            throw ex;
+            return databaseRepository.vratiListuPregled(doktor);
+        }finally{
+            try{
+                databaseRepository.disconnect();
+            }catch(Exception ex){
+            }
         }
     }
     
