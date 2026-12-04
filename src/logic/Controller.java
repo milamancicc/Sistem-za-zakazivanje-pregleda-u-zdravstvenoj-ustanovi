@@ -70,6 +70,14 @@ public class Controller {
     }
     
     public Pregled ubaciPregled(Pregled pregled) throws Exception{
+        if(pregled == null)
+            throw new Exception("Podaci o pregledu nisu prosleđeni.");
+        if(pregled.getPacijent() == null)
+            throw new Exception("Morate izabrati pacijenta.");
+        if(pregled.getOznakaOrdinacije() == null || pregled.getOznakaOrdinacije().isEmpty())
+            throw new Exception("Morate uneti oznaku ordinacije.");
+        if(pregled.getDatumIVreme() == null)
+            throw new Exception("Morate izabrati datum i vreme pregleda.");
         try{
             databaseRepository.connect();
             databaseRepository.ubaciPregled(pregled);
@@ -83,25 +91,55 @@ public class Controller {
         }
     }
     
+    public Pregled promeniPregled(Pregled pregled, List<StavkaPregleda> stavkePregleda) throws Exception{
+        if(pregled == null)
+            throw new Exception("Podaci o pregledu nisu prosleđeni.");
+        int brojUsluga = 0;
+        int ukupnoTrajanje = 0;
+        
+        if(stavkePregleda != null && !stavkePregleda.isEmpty()){
+            brojUsluga = stavkePregleda.size();
+            for(StavkaPregleda sp: stavkePregleda){
+                if(sp != null && sp.getUsluga() != null)
+                    ukupnoTrajanje += sp.getUsluga().getProcenjenoTrajanje();
+            }
+        }
+        pregled.setBrojUsluga(brojUsluga);
+        pregled.setUkupnoTrajanje(ukupnoTrajanje);
+        try{
+            databaseRepository.connect();
+            databaseRepository.promeniPregled(pregled);
+            databaseRepository.commit();
+            return pregled;
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }    
+    
     public List<Pacijent> vratiListuSviPacijent() throws Exception{
         try{
             databaseRepository.connect();
-            List<Pacijent> pacijenti = databaseRepository.vratiListuSviPacijent();
-            databaseRepository.disconnect();
-            return pacijenti;
-        }catch(Exception ex){
-            throw ex;
+            return databaseRepository.vratiListuSviPacijent();
+        }finally{
+            try{
+                databaseRepository.disconnect();
+            }catch(Exception ex){
+            }
         }
     }
     
     public List<Usluga> vratiListuSviUsluga() throws Exception{
         try{
             databaseRepository.connect();
-            List<Usluga> usluge = databaseRepository.vratiListuSviUsluga();
-            databaseRepository.disconnect();
-            return usluge;
-        }catch(Exception ex){
-            throw ex;
+            return databaseRepository.vratiListuSviUsluga();
+        }finally{
+            try{
+                databaseRepository.disconnect();
+            }catch(Exception ex){
+            }
         }
     }
     

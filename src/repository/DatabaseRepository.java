@@ -91,7 +91,7 @@ public class DatabaseRepository {
     
     public List<Pregled> vratiListuPregled(Doktor doktor) throws Exception{
         try{
-            String query = "SELECT * FROM pregled p INNER JOIN pacijent pa ON p.idPacijenta = pa.idPacijenta WHERE p.idDoktora = ?";
+            String query = "SELECT * FROM pregled p INNER JOIN pacijent pa ON p.idPacijenta = pa.idPacijenta WHERE p.idDoktora = ? ORDER BY p.datumIVreme ASC";
             PreparedStatement ps = connection.prepareStatement(query);
             ps.setLong(1, doktor.getIdDoktora());
             ResultSet rs = ps.executeQuery();
@@ -151,6 +151,23 @@ public class DatabaseRepository {
         }
     }
     
+    public void promeniPregled(Pregled pregled) throws Exception{
+        try{
+            String query = "UPDATE pregled SET datumIVreme = ?, oznakaOrdinacije = ?, brojUsluga = ?, ukupnoTrajanje = ?, napomena = ?, idPacijenta = ? WHERE idPregleda = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setTimestamp(1, Timestamp.valueOf(pregled.getDatumIVreme()));
+            ps.setString(2, pregled.getOznakaOrdinacije());
+            ps.setInt(3, pregled.getBrojUsluga());
+            ps.setInt(4, pregled.getUkupnoTrajanje());
+            ps.setString(5, pregled.getNapomena());
+            ps.setLong(6, pregled.getPacijent().getIdPacijenta());
+            ps.setLong(7, pregled.getIdPregleda());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom ažuriranja pregleda u bazi.");
+        }
+    }
+    
     
     public List<Pacijent> vratiListuSviPacijent() throws Exception{
         try{
@@ -178,7 +195,7 @@ public class DatabaseRepository {
             }
             return pacijenti;
         }catch(Exception ex){
-            throw ex;
+            throw new Exception("Greška prilikom učitavanja liste pacijenata iz baze.");
         }
     }
     
@@ -200,7 +217,7 @@ public class DatabaseRepository {
             }
             return usluge;
         }catch(Exception ex){
-            throw ex;
+            throw new Exception("Greška prilikom učitavanja liste usluga iz baze.");
         }
     }
     

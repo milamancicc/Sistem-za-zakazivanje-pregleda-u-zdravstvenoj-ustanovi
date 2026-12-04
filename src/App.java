@@ -1,5 +1,6 @@
 
 import logic.Controller;
+import ui.form.KreirajPregledForm;
 import ui.form.LoginForm;
 import ui.form.MainForm;
 
@@ -19,8 +20,7 @@ public class App {
      */
     public static void main(String[] args) throws Exception {
         // TODO code application logic here
-//        new LoginForm().setVisible(true);
-        new MainForm(new Controller().prijaviDoktor("mm1", "lozinka")).setVisible(true);
+        new LoginForm().setVisible(true);
     }
     
 }

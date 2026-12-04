@@ -4,6 +4,9 @@
  */
 package ui.form;
 
+import com.github.lgooddatepicker.components.DatePickerSettings;
+import com.github.lgooddatepicker.components.DateTimePicker;
+import com.github.lgooddatepicker.components.TimePickerSettings;
 import domain.Doktor;
 import domain.Pacijent;
 import domain.Pregled;
@@ -11,24 +14,17 @@ import domain.StavkaPregleda;
 import domain.Usluga;
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.text.ParseException;
-import java.time.LocalDate;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
-import javax.swing.JFormattedTextField;
+import javax.swing.JComponent;
 import javax.swing.JOptionPane;
-import javax.swing.JTable;
-import javax.swing.text.DefaultFormatterFactory;
-import javax.swing.text.MaskFormatter;
+import javax.swing.JPanel;
 import logic.Controller;
 import ui.components.StavkePregledaTableModel;
 
@@ -39,8 +35,9 @@ import ui.components.StavkePregledaTableModel;
 public class KreirajPregledForm extends javax.swing.JDialog {
 
     private Doktor doktor;
-    private MainForm mainForm;
-    List<StavkaPregleda> stavkePregleda;
+    private List<StavkaPregleda> stavkePregleda;
+    private DateTimePicker dateTimePicker;
+    private final Controller controller = Controller.getInstance();
     
     /**
      * Creates new form KreirajPregledForm
@@ -48,18 +45,11 @@ public class KreirajPregledForm extends javax.swing.JDialog {
     public KreirajPregledForm(java.awt.Frame parent, boolean modal, Doktor doktor) {
         super(parent, modal);
         this.doktor = doktor;
-        this.mainForm = (MainForm) parent;
-        setTitle("Kreiraj pregled");
-        setLocationRelativeTo(null);
         initComponents();
-                
-        infoPanel.removeAll();
-        infoPanel.setLayout(new BorderLayout());
-        infoPanel.add(naslov, BorderLayout.CENTER);
+        organization();
+        initDatumIVremePicker();
         
-        tblStavke.getTableHeader().setOpaque(true);
-        tblStavke.getTableHeader().setBackground(Color.white);
-        ubaciFldDatum();
+        
         fillCmb();
         fillTable();
     }
@@ -75,30 +65,30 @@ public class KreirajPregledForm extends javax.swing.JDialog {
 
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
-        Panel = new javax.swing.JPanel();
+        panel = new javax.swing.JPanel();
+        naslovPanel = new javax.swing.JPanel();
+        txtNaslov = new javax.swing.JLabel();
         unesiPodatkePanel = new javax.swing.JPanel();
-        txtDatum = new javax.swing.JFormattedTextField();
-        txtVreme = new javax.swing.JFormattedTextField();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
+        lblDatumVreme = new javax.swing.JLabel();
+        lblOznakaOrdinacije = new javax.swing.JLabel();
         txtOrdinacija = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
+        lblNapomena = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        txtNapomena = new javax.swing.JTextArea();
-        jLabel5 = new javax.swing.JLabel();
+        fldNapomena = new javax.swing.JTextArea();
+        lblPacijent = new javax.swing.JLabel();
         cmbPacijenti = new javax.swing.JComboBox<>();
-        btnSacuvaj = new javax.swing.JButton();
-        btnObrisi = new javax.swing.JButton();
-        jLabel6 = new javax.swing.JLabel();
-        cmbUsluge = new javax.swing.JComboBox<>();
+        lblDodajUsluge = new javax.swing.JLabel();
         tblPanel = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tblStavke = new javax.swing.JTable();
         btnObrisiStavku = new javax.swing.JButton();
+        panelDatumVreme = new javax.swing.JPanel();
+        uslugeKontrolePanel = new javax.swing.JPanel();
         btnDodajStavku = new javax.swing.JButton();
-        infoPanel = new javax.swing.JPanel();
-        naslov = new javax.swing.JLabel();
+        cmbUsluge = new javax.swing.JComboBox<>();
+        akcijePanel = new javax.swing.JPanel();
+        btnSacuvaj = new javax.swing.JButton();
+        btnObrisi = new javax.swing.JButton();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -116,79 +106,76 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setBackground(new java.awt.Color(18, 23, 42));
 
-        Panel.setBackground(new java.awt.Color(18, 23, 42));
+        panel.setBackground(new java.awt.Color(18, 23, 42));
+        panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
+
+        naslovPanel.setOpaque(false);
+
+        txtNaslov.setFont(new java.awt.Font("Arial Narrow", 1, 24)); // NOI18N
+        txtNaslov.setForeground(new java.awt.Color(255, 255, 255));
+        txtNaslov.setText("Kreiranje pregleda");
+
+        javax.swing.GroupLayout naslovPanelLayout = new javax.swing.GroupLayout(naslovPanel);
+        naslovPanel.setLayout(naslovPanelLayout);
+        naslovPanelLayout.setHorizontalGroup(
+            naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, naslovPanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(txtNaslov)
+                .addGap(104, 104, 104))
+        );
+        naslovPanelLayout.setVerticalGroup(
+            naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(naslovPanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(txtNaslov, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
 
         unesiPodatkePanel.setBackground(new java.awt.Color(255, 255, 255));
+        unesiPodatkePanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
 
-        txtDatum.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
-        txtDatum.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtDatumActionPerformed(evt);
-            }
-        });
+        lblDatumVreme.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        lblDatumVreme.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblDatumVreme.setText("Datum");
 
-        txtVreme.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        lblOznakaOrdinacije.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        lblOznakaOrdinacije.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblOznakaOrdinacije.setText("Oznaka ordinacije");
 
-        jLabel1.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel1.setText("Datum");
-
-        jLabel2.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel2.setText("Vreme");
-
-        jLabel3.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
-        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel3.setText("Oznaka ordinacije");
-
+        txtOrdinacija.setFont(new java.awt.Font("Arial Narrow", 0, 12)); // NOI18N
+        txtOrdinacija.setPreferredSize(new java.awt.Dimension(0, 30));
         txtOrdinacija.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtOrdinacijaActionPerformed(evt);
             }
         });
 
-        jLabel4.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
-        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel4.setText("Napomena");
+        lblNapomena.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        lblNapomena.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblNapomena.setText("Napomena");
 
-        txtNapomena.setColumns(20);
-        txtNapomena.setRows(5);
-        jScrollPane1.setViewportView(txtNapomena);
+        fldNapomena.setColumns(20);
+        fldNapomena.setFont(new java.awt.Font("Arial Narrow", 0, 12)); // NOI18N
+        fldNapomena.setLineWrap(true);
+        fldNapomena.setRows(5);
+        fldNapomena.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jScrollPane1.setViewportView(fldNapomena);
 
-        jLabel5.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
-        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel5.setText("Pacijent");
+        lblPacijent.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        lblPacijent.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblPacijent.setText("Pacijent");
 
+        cmbPacijenti.setFont(new java.awt.Font("Arial Narrow", 0, 12)); // NOI18N
         cmbPacijenti.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbPacijenti.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        btnSacuvaj.setBackground(new java.awt.Color(51, 153, 255));
-        btnSacuvaj.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnSacuvaj.setForeground(new java.awt.Color(255, 255, 255));
-        btnSacuvaj.setText("Sačuvaj");
-        btnSacuvaj.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnSacuvajActionPerformed(evt);
-            }
-        });
-
-        btnObrisi.setBackground(new java.awt.Color(51, 153, 255));
-        btnObrisi.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnObrisi.setForeground(new java.awt.Color(255, 255, 255));
-        btnObrisi.setText("Obriši");
-        btnObrisi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnObrisiActionPerformed(evt);
-            }
-        });
-
-        jLabel6.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
-        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel6.setText("Dodaj usluge");
-
-        cmbUsluge.setFont(new java.awt.Font("Arial Narrow", 0, 12)); // NOI18N
-        cmbUsluge.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        lblDodajUsluge.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        lblDodajUsluge.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblDodajUsluge.setText("Dodaj usluge");
 
         tblPanel.setOpaque(false);
+
+        jScrollPane3.setMinimumSize(new java.awt.Dimension(0, 130));
 
         tblStavke.setFont(new java.awt.Font("Arial Narrow", 0, 12)); // NOI18N
         tblStavke.setModel(new javax.swing.table.DefaultTableModel(
@@ -206,9 +193,10 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         jScrollPane3.setViewportView(tblStavke);
 
         btnObrisiStavku.setBackground(new java.awt.Color(51, 153, 255));
-        btnObrisiStavku.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnObrisiStavku.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
         btnObrisiStavku.setForeground(new java.awt.Color(255, 255, 255));
         btnObrisiStavku.setText("Obriši stavku");
+        btnObrisiStavku.setPreferredSize(new java.awt.Dimension(140, 30));
         btnObrisiStavku.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnObrisiStavkuActionPerformed(evt);
@@ -221,7 +209,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
             tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(tblPanelLayout.createSequentialGroup()
                 .addGap(152, 152, 152)
-                .addComponent(btnObrisiStavku)
+                .addComponent(btnObrisiStavku, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 437, Short.MAX_VALUE))
@@ -230,7 +218,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
             tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, tblPanelLayout.createSequentialGroup()
                 .addContainerGap(77, Short.MAX_VALUE)
-                .addComponent(btnObrisiStavku)
+                .addComponent(btnObrisiStavku, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(14, 14, 14))
             .addGroup(tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(tblPanelLayout.createSequentialGroup()
@@ -238,15 +226,102 @@ public class KreirajPregledForm extends javax.swing.JDialog {
                     .addGap(0, 53, Short.MAX_VALUE)))
         );
 
+        panelDatumVreme.setOpaque(false);
+        panelDatumVreme.setPreferredSize(new java.awt.Dimension(0, 30));
+
+        javax.swing.GroupLayout panelDatumVremeLayout = new javax.swing.GroupLayout(panelDatumVreme);
+        panelDatumVreme.setLayout(panelDatumVremeLayout);
+        panelDatumVremeLayout.setHorizontalGroup(
+            panelDatumVremeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        panelDatumVremeLayout.setVerticalGroup(
+            panelDatumVremeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 30, Short.MAX_VALUE)
+        );
+
+        uslugeKontrolePanel.setOpaque(false);
+
         btnDodajStavku.setBackground(new java.awt.Color(51, 153, 255));
-        btnDodajStavku.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnDodajStavku.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
         btnDodajStavku.setForeground(new java.awt.Color(255, 255, 255));
         btnDodajStavku.setText("Dodaj");
+        btnDodajStavku.setPreferredSize(new java.awt.Dimension(130, 30));
         btnDodajStavku.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDodajStavkuActionPerformed(evt);
             }
         });
+
+        cmbUsluge.setFont(new java.awt.Font("Arial Narrow", 0, 12)); // NOI18N
+        cmbUsluge.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbUsluge.setPreferredSize(new java.awt.Dimension(0, 30));
+
+        javax.swing.GroupLayout uslugeKontrolePanelLayout = new javax.swing.GroupLayout(uslugeKontrolePanel);
+        uslugeKontrolePanel.setLayout(uslugeKontrolePanelLayout);
+        uslugeKontrolePanelLayout.setHorizontalGroup(
+            uslugeKontrolePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(uslugeKontrolePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(cmbUsluge, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnDodajStavku, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        uslugeKontrolePanelLayout.setVerticalGroup(
+            uslugeKontrolePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(uslugeKontrolePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(uslugeKontrolePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbUsluge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDodajStavku, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
+
+        akcijePanel.setOpaque(false);
+
+        btnSacuvaj.setBackground(new java.awt.Color(51, 153, 255));
+        btnSacuvaj.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
+        btnSacuvaj.setForeground(new java.awt.Color(255, 255, 255));
+        btnSacuvaj.setText("Sačuvaj");
+        btnSacuvaj.setPreferredSize(new java.awt.Dimension(120, 34));
+        btnSacuvaj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSacuvajActionPerformed(evt);
+            }
+        });
+
+        btnObrisi.setBackground(new java.awt.Color(51, 153, 255));
+        btnObrisi.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
+        btnObrisi.setForeground(new java.awt.Color(255, 255, 255));
+        btnObrisi.setText("Obriši");
+        btnObrisi.setPreferredSize(new java.awt.Dimension(120, 34));
+        btnObrisi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnObrisiActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout akcijePanelLayout = new javax.swing.GroupLayout(akcijePanel);
+        akcijePanel.setLayout(akcijePanelLayout);
+        akcijePanelLayout.setHorizontalGroup(
+            akcijePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(akcijePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(akcijePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(btnSacuvaj, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnObrisi, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+        );
+        akcijePanelLayout.setVerticalGroup(
+            akcijePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(akcijePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnSacuvaj, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnObrisi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
 
         javax.swing.GroupLayout unesiPodatkePanelLayout = new javax.swing.GroupLayout(unesiPodatkePanel);
         unesiPodatkePanel.setLayout(unesiPodatkePanelLayout);
@@ -256,41 +331,32 @@ public class KreirajPregledForm extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
+                        .addComponent(lblNapomena)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
                         .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
-                                .addComponent(jLabel4)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
-                                .addComponent(jLabel3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtOrdinacija, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
-                                    .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
-                                            .addComponent(jLabel1)
-                                            .addGap(18, 18, 18)
-                                            .addComponent(txtDatum, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
-                                            .addComponent(jLabel5)
-                                            .addGap(18, 18, 18)
-                                            .addComponent(cmbPacijenti, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addGap(104, 104, 104)
-                                    .addComponent(btnSacuvaj, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
-                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(18, 18, 18)
-                                    .addComponent(txtVreme, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(110, 110, 110)
-                                    .addComponent(btnObrisi, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
-                                .addComponent(jLabel6)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(cmbUsluge, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, unesiPodatkePanelLayout.createSequentialGroup()
+                                .addComponent(lblPacijent)
                                 .addGap(18, 18, 18)
-                                .addComponent(btnDodajStavku, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 33, Short.MAX_VALUE))
+                                .addComponent(cmbPacijenti, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(104, 104, 104))
+                            .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
+                                .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
+                                        .addComponent(lblOznakaOrdinacije)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtOrdinacija, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
+                                        .addComponent(lblDatumVreme)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(panelDatumVreme, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(akcijePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
+                        .addComponent(lblDodajUsluge)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(uslugeKontrolePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(tblPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -301,83 +367,54 @@ public class KreirajPregledForm extends javax.swing.JDialog {
                     .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
                         .addGap(12, 12, 12)
                         .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel5)
+                            .addComponent(lblPacijent)
                             .addComponent(cmbPacijenti, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblDatumVreme)
+                            .addComponent(panelDatumVreme, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1)
-                            .addComponent(txtDatum, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(2, 2, 2))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, unesiPodatkePanelLayout.createSequentialGroup()
+                            .addComponent(lblOznakaOrdinacije)
+                            .addComponent(txtOrdinacija, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(btnSacuvaj)
-                        .addGap(18, 18, 18)))
-                .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtVreme, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnObrisi))
-                .addGap(6, 6, 6)
-                .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(txtOrdinacija, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(akcijePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lblNapomena, javax.swing.GroupLayout.DEFAULT_SIZE, 74, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(unesiPodatkePanelLayout.createSequentialGroup()
-                        .addGap(2, 2, 2)
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(22, 22, 22))
+                        .addGap(102, 102, 102)
+                        .addComponent(lblDodajUsluge)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, unesiPodatkePanelLayout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
-                .addGroup(unesiPodatkePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(cmbUsluge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnDodajStavku))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(uslugeKontrolePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                 .addComponent(tblPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(60, 60, 60))
         );
 
-        infoPanel.setOpaque(false);
-
-        naslov.setFont(new java.awt.Font("Arial Narrow", 1, 24)); // NOI18N
-        naslov.setForeground(new java.awt.Color(255, 255, 255));
-        naslov.setText("Kreiranje pregleda");
-
-        javax.swing.GroupLayout infoPanelLayout = new javax.swing.GroupLayout(infoPanel);
-        infoPanel.setLayout(infoPanelLayout);
-        infoPanelLayout.setHorizontalGroup(
-            infoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, infoPanelLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(naslov)
-                .addGap(104, 104, 104))
-        );
-        infoPanelLayout.setVerticalGroup(
-            infoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(infoPanelLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(naslov, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-        );
-
-        javax.swing.GroupLayout PanelLayout = new javax.swing.GroupLayout(Panel);
-        Panel.setLayout(PanelLayout);
-        PanelLayout.setHorizontalGroup(
-            PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelLayout.createSequentialGroup()
+        javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
+        panel.setLayout(panelLayout);
+        panelLayout.setHorizontalGroup(
+            panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(infoPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(naslovPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(unesiPodatkePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
-        PanelLayout.setVerticalGroup(
-            PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelLayout.createSequentialGroup()
+        panelLayout.setVerticalGroup(
+            panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(infoPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(naslovPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(unesiPodatkePanel, javax.swing.GroupLayout.PREFERRED_SIZE, 372, Short.MAX_VALUE)
+                .addComponent(unesiPodatkePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -385,48 +422,44 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Panel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(panel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtDatumActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDatumActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDatumActionPerformed
-
     private void btnSacuvajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSacuvajActionPerformed
         // TODO add your handling code here:
         try{
             Pacijent pacijent = (Pacijent) cmbPacijenti.getSelectedItem();
-            LocalDate datum = LocalDate.parse(txtDatum.getText(), DateTimeFormatter.ofPattern("dd.MM.yyyy."));
-            LocalTime vreme = LocalTime.parse(txtVreme.getText(), DateTimeFormatter.ofPattern("HH:mm"));
-            LocalDateTime datumIVreme = LocalDateTime.of(datum, vreme);
-            String oznakaOrdinacije = txtOrdinacija.getText();
-            String napomena = txtNapomena.getText();
+            String oznakaOrdinacije = txtOrdinacija.getText().trim();
+            String napomena = fldNapomena.getText().trim();
+            LocalDateTime datumIVreme = preuzmiDatumIVreme();
             
             Pregled pregled = new Pregled();
-            pregled.setDatumIVreme(datumIVreme);
             pregled.setOznakaOrdinacije(oznakaOrdinacije);
             pregled.setNapomena(napomena);
             pregled.setPacijent(pacijent);
             pregled.setDoktor(doktor);
+            pregled.setDatumIVreme(datumIVreme);
             
-            Controller controller = new Controller();
-            controller.ubaciPregled(pregled);
+            pregled = controller.ubaciPregled(pregled);
             
-            for(StavkaPregleda sp:stavkePregleda){
-                sp.setPregled(pregled);
-                controller.ubaciStavkaPregleda(sp);
+            if(stavkePregleda != null){
+                for(StavkaPregleda sp:stavkePregleda){
+                    sp.setPregled(pregled);
+                    controller.ubaciStavkaPregleda(sp);
+                }
+                controller.promeniPregled(pregled, stavkePregleda);
             }
             
             JOptionPane.showMessageDialog(this, "Uspešno kreiran pregled.", "Kreiran pregled", JOptionPane.INFORMATION_MESSAGE);
             this.dispose();
-            this.mainForm.initTable(doktor);
+            ((MainForm)getParent()).initTable(doktor);
         }catch(Exception ex){
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
         }
@@ -436,11 +469,13 @@ public class KreirajPregledForm extends javax.swing.JDialog {
 
     private void btnObrisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObrisiActionPerformed
         // TODO add your handling code here:
-        txtDatum.setText("");
-        txtVreme.setText("");
         txtOrdinacija.setText("");
-        txtNapomena.setText("");
+        fldNapomena.setText("");
         cmbPacijenti.setSelectedIndex(-1);
+        cmbUsluge.setSelectedIndex(-1);        
+        dateTimePicker.setDateTimePermissive(LocalDateTime.now().withSecond(0).withNano(0));
+        stavkePregleda.removeAll(stavkePregleda);
+        fillTable();
     }//GEN-LAST:event_btnObrisiActionPerformed
 
     private void txtOrdinacijaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtOrdinacijaActionPerformed
@@ -450,7 +485,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
     private void btnDodajStavkuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodajStavkuActionPerformed
         // TODO add your handling code here:
         if(cmbUsluge.getSelectedItem() == null){
-            JOptionPane.showMessageDialog(null, "Niste uneli uslugu", "Greška", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Niste izabrali uslugu za brisanje", "Greška", JOptionPane.ERROR_MESSAGE);
             return;
         }
             
@@ -479,64 +514,53 @@ public class KreirajPregledForm extends javax.swing.JDialog {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel Panel;
+    private javax.swing.JPanel akcijePanel;
     private javax.swing.JButton btnDodajStavku;
     private javax.swing.JButton btnObrisi;
     private javax.swing.JButton btnObrisiStavku;
     private javax.swing.JButton btnSacuvaj;
     private javax.swing.JComboBox<String> cmbPacijenti;
     private javax.swing.JComboBox<String> cmbUsluge;
-    private javax.swing.JPanel infoPanel;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
+    private javax.swing.JTextArea fldNapomena;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTable jTable1;
-    private javax.swing.JLabel naslov;
+    private javax.swing.JLabel lblDatumVreme;
+    private javax.swing.JLabel lblDodajUsluge;
+    private javax.swing.JLabel lblNapomena;
+    private javax.swing.JLabel lblOznakaOrdinacije;
+    private javax.swing.JLabel lblPacijent;
+    private javax.swing.JPanel naslovPanel;
+    private javax.swing.JPanel panel;
+    private javax.swing.JPanel panelDatumVreme;
     private javax.swing.JPanel tblPanel;
     private javax.swing.JTable tblStavke;
-    private javax.swing.JFormattedTextField txtDatum;
-    private javax.swing.JTextArea txtNapomena;
+    private javax.swing.JLabel txtNaslov;
     private javax.swing.JTextField txtOrdinacija;
-    private javax.swing.JFormattedTextField txtVreme;
     private javax.swing.JPanel unesiPodatkePanel;
+    private javax.swing.JPanel uslugeKontrolePanel;
     // End of variables declaration//GEN-END:variables
 
-    private void ubaciFldDatum() {
-        try {
-            MaskFormatter mskf1 = new MaskFormatter("##.##.####.");
-            mskf1.setPlaceholderCharacter('_');
-            txtDatum.setFormatterFactory(new DefaultFormatterFactory(mskf1));
-            MaskFormatter mskf2 = new MaskFormatter("##:##");
-            mskf2.setPlaceholderCharacter('_');
-            txtVreme.setFormatterFactory(new DefaultFormatterFactory(mskf2));
-        } catch (ParseException ex) {
-            ex.printStackTrace();
-        }
-        
-    }
+    
 
     private void fillCmb() {
         try{
-            Controller controller = new Controller();
             List<Pacijent> pacijenti = controller.vratiListuSviPacijent();
             DefaultComboBoxModel cmbModelPacijenti = new DefaultComboBoxModel();
-            cmbModelPacijenti.addAll(pacijenti);
-            
+            if(pacijenti != null){
+                cmbModelPacijenti.addAll(pacijenti);
+            }
             cmbPacijenti.setModel(cmbModelPacijenti);
             
             List<Usluga> usluge = controller.vratiListuSviUsluga();
             DefaultComboBoxModel cmbModelUsluge = new DefaultComboBoxModel();
-            cmbModelUsluge.addAll(usluge);
-            
+            if(usluge != null){
+                cmbModelUsluge.addAll(usluge);
+            }
             cmbUsluge.setModel(cmbModelUsluge);
         }catch(Exception ex){
-            JOptionPane.showMessageDialog(this, ex, "Greska", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -548,8 +572,130 @@ public class KreirajPregledForm extends javax.swing.JDialog {
             StavkePregledaTableModel tblModel = new StavkePregledaTableModel(stavkePregleda);
             tblStavke.setModel(tblModel);
         }
-        revalidate();
-        repaint();
+    }
+
+    private void organization() {
+        setTitle("Novi pregled");
+        setLocationRelativeTo(null);
+        setLocationRelativeTo(getParent());
+        
+        panel.removeAll();
+        panel.setLayout(new BorderLayout(0, 12));
+        
+        naslovPanel.removeAll();
+        naslovPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        
+        naslovPanel.add(txtNaslov);
+        
+        unesiPodatkePanel.removeAll();
+        unesiPodatkePanel.setLayout(new GridBagLayout());
+        
+        panelDatumVreme.setLayout(new BorderLayout());
+        
+        GridBagConstraints gbc = new GridBagConstraints();
+        Insets razmakReda = new Insets(5, 4, 5, 4);
+        dodajRed(unesiPodatkePanel, gbc, 0, lblPacijent, cmbPacijenti, razmakReda);
+        dodajRed(unesiPodatkePanel, gbc, 1, lblDatumVreme, panelDatumVreme, razmakReda);
+        dodajRed(unesiPodatkePanel, gbc, 2, lblOznakaOrdinacije, txtOrdinacija, razmakReda);
+        dodajRed(unesiPodatkePanel, gbc, 3, lblNapomena, fldNapomena, razmakReda);
+        
+        gbc.gridy = 4;
+        gbc.gridx = 0;
+        gbc.weightx = 0;
+        gbc.weighty = 0;
+        gbc.fill = GridBagConstraints.NONE;
+        gbc.anchor = GridBagConstraints.WEST;
+        gbc.insets = razmakReda;
+        unesiPodatkePanel.add(lblDodajUsluge, gbc);
+        
+        uslugeKontrolePanel.setLayout(new BorderLayout(8, 0));
+        uslugeKontrolePanel.add(cmbUsluge, BorderLayout.CENTER);
+        uslugeKontrolePanel.add(btnDodajStavku, BorderLayout.EAST);
+        
+        gbc.gridx = 1;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        unesiPodatkePanel.add(uslugeKontrolePanel, gbc);
+        
+        tblPanel.removeAll();
+        tblPanel.setLayout(new BorderLayout());
+        jScrollPane3.setViewportView(tblStavke);
+        tblStavke.setRowHeight(26);
+        tblStavke.getTableHeader().setOpaque(true);
+        tblStavke.getTableHeader().setBackground(Color.white);
+        tblPanel.add(jScrollPane3, BorderLayout.CENTER);
+        tblPanel.add(btnObrisiStavku, BorderLayout.SOUTH);
+        
+        gbc.gridy = 5;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        gbc.weightx = 1.0;
+        gbc.weighty = 1.0;
+        gbc.fill = GridBagConstraints.BOTH;
+        gbc.insets = new Insets(10, 4, 10, 4);
+        unesiPodatkePanel.add(tblPanel, gbc);
+        
+        akcijePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 6));
+        akcijePanel.add(btnObrisi);
+        akcijePanel.add(btnSacuvaj);
+        
+        gbc.gridy = 6;
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        gbc.weightx = 1.0;
+        gbc.weighty = 0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.insets = new Insets(4, 4, 0, 4);
+        unesiPodatkePanel.add(akcijePanel, gbc);
+        
+        panel.add(naslovPanel, BorderLayout.NORTH);
+        panel.add(unesiPodatkePanel, BorderLayout.CENTER);
+        
+        setContentPane(panel);
+    }
+    
+    private void dodajRed(JPanel target, GridBagConstraints gbc, int row, JComponent label, JComponent field, Insets insets){
+        gbc.gridy = row;
+        gbc.gridx = 0;
+        gbc.gridwidth = 1;
+        gbc.weightx = 0;
+        gbc.weighty = 0;
+        gbc.fill = GridBagConstraints.NONE;
+        gbc.anchor = GridBagConstraints.WEST;
+        gbc.insets = insets;
+        target.add(label, gbc);
+
+        gbc.gridx = 1;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        target.add(field, gbc);
+    }
+
+    private void initDatumIVremePicker() {
+        DatePickerSettings dateSettings = new DatePickerSettings();
+        dateSettings.setFormatForDatesCommonEra("dd.MM.yyyy");
+        dateSettings.setAllowEmptyDates(false);
+        
+        TimePickerSettings timeSettings = new TimePickerSettings();
+        timeSettings.setFormatForDisplayTime("HH:mm");
+        timeSettings.setFormatForMenuTimes("HH:mm");
+        timeSettings.use24HourClockFormat();
+        timeSettings.setAllowEmptyTimes(false);
+        
+        dateTimePicker = new DateTimePicker(dateSettings, timeSettings);
+        dateTimePicker.setDateTimePermissive(LocalDateTime.now().withSecond(0).withNano(0));
+        
+        panelDatumVreme.add(dateTimePicker, BorderLayout.CENTER);
+    }
+
+    private LocalDateTime preuzmiDatumIVreme() throws Exception {
+        if(dateTimePicker == null){
+            throw new Exception("Niste izabrali datum i vreme.");
+        }
+        LocalDateTime datumIVreme = dateTimePicker.getDateTimeStrict();
+        if(datumIVreme == null)
+            throw new Exception("Morate izabrati ispravan datum i vreme pregleda.");
+        return datumIVreme.withSecond(0).withNano(0);
     }
 
 
