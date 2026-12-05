@@ -371,7 +371,7 @@ public class DatabaseRepository {
             ps.setLong(1, pacijent.getIdPacijenta());
             ps.execute();
         }catch(Exception ex){
-            throw ex;
+            throw new Exception("Greška prilikom brisanja pacijenta iz baze.");
         }
     }
 }

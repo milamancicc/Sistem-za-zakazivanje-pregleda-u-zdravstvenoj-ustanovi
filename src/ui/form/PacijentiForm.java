@@ -91,7 +91,7 @@ public class PacijentiForm extends javax.swing.JDialog {
 
         innerPanel.setBackground(new java.awt.Color(255, 255, 255));
 
-        pretraziPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Pretraga i filteri", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial Narrow", 1, 14))); // NOI18N
+        pretraziPanel.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 12), javax.swing.BorderFactory.createTitledBorder(null, "Pretraga i filteri", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial Narrow", 1, 14)))); // NOI18N
         pretraziPanel.setOpaque(false);
 
         red1.setOpaque(false);
@@ -241,6 +241,7 @@ public class PacijentiForm extends javax.swing.JDialog {
                 .addGap(27, 27, 27))
         );
 
+        tblPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 12));
         tblPanel.setOpaque(false);
 
         tblPacijenti.setFont(new java.awt.Font("Arial Narrow", 0, 12)); // NOI18N
@@ -270,6 +271,7 @@ public class PacijentiForm extends javax.swing.JDialog {
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
+        btnPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 12, 0, 12));
         btnPanel.setOpaque(false);
 
         btnDodaj.setBackground(new java.awt.Color(51, 153, 255));
@@ -289,12 +291,22 @@ public class PacijentiForm extends javax.swing.JDialog {
         btnObrisi.setForeground(new java.awt.Color(255, 255, 255));
         btnObrisi.setText("Obriši");
         btnObrisi.setPreferredSize(new java.awt.Dimension(130, 40));
+        btnObrisi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnObrisiActionPerformed(evt);
+            }
+        });
 
         btnDetalji.setBackground(new java.awt.Color(51, 153, 255));
         btnDetalji.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
         btnDetalji.setForeground(new java.awt.Color(255, 255, 255));
         btnDetalji.setText("Detalji");
         btnDetalji.setPreferredSize(new java.awt.Dimension(130, 40));
+        btnDetalji.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDetaljiActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout btnPanelLayout = new javax.swing.GroupLayout(btnPanel);
         btnPanel.setLayout(btnPanelLayout);
@@ -406,6 +418,27 @@ public class PacijentiForm extends javax.swing.JDialog {
         spinDo.setValue(120);
         cmbGradovi.setSelectedIndex(-1);
     }//GEN-LAST:event_btnPrikaziSveActionPerformed
+
+    private void btnObrisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObrisiActionPerformed
+        // TODO add your handling code here:
+        Pacijent pacijent = null;
+        try{
+            pacijent = pacijenti.get(tblPacijenti.getSelectedRow());
+        }catch(Exception ex){
+            JOptionPane.showMessageDialog(this, "Niste odabrali pacijenta za brisanje.", "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        try {
+            controller.obrisiPacijent(pacijent);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+        }
+        fillTable();
+    }//GEN-LAST:event_btnObrisiActionPerformed
+
+    private void btnDetaljiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDetaljiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDetaljiActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
