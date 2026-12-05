@@ -336,6 +336,8 @@ public class MainForm extends javax.swing.JFrame {
                 lblNemaPregleda.setText("Nemate preglede.");
                 tblPanel.setVisible(false);
             }else{
+                lblNemaPregleda.setVisible(false);
+                tblPanel.setVisible(true);
                 tblPregledi.setModel(new PreglediTableModel(pregledi));
             }
         } catch (Exception ex) {

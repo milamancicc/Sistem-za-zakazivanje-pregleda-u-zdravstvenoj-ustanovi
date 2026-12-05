@@ -359,7 +359,7 @@ public class DatabaseRepository {
             }
             return pacijenti;
         }catch(Exception ex){
-            throw ex;
+            throw new Exception("Greška prilikom učitavanja liste filtriranih pacijenata iz baze.");
         }
     }
     

@@ -576,7 +576,6 @@ public class KreirajPregledForm extends javax.swing.JDialog {
 
     private void organization() {
         setTitle("Novi pregled");
-        setLocationRelativeTo(null);
         setLocationRelativeTo(getParent());
         
         panel.removeAll();
