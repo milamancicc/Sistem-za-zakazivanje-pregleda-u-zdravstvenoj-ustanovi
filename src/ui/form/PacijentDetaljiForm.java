@@ -10,10 +10,12 @@ import domain.Grad;
 import domain.Pacijent;
 import domain.Pol;
 import java.awt.BorderLayout;
+import java.awt.Cursor;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 import java.util.logging.Level;
@@ -26,6 +28,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import logic.Controller;
 import ui.util.PacijentDetaljiFormMod;
+import static ui.util.PacijentDetaljiFormMod.DETALJI;
+import static ui.util.PacijentDetaljiFormMod.DODAJ;
+import static ui.util.PacijentDetaljiFormMod.PROMENI;
 
 /**
  *
@@ -33,7 +38,7 @@ import ui.util.PacijentDetaljiFormMod;
  */
 public class PacijentDetaljiForm extends javax.swing.JDialog {
 
-    private final PacijentDetaljiFormMod mod;
+    private PacijentDetaljiFormMod mod;
     private Pacijent pacijent;
     
     private final Controller controller = Controller.getInstance();
@@ -43,7 +48,7 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
     /**
      * Creates new form PacijentDetaljiForm
      */
-    public PacijentDetaljiForm(java.awt.Frame parent, boolean modal, PacijentDetaljiFormMod mod, Pacijent pacijent) {
+    public PacijentDetaljiForm(java.awt.Dialog parent, boolean modal, PacijentDetaljiFormMod mod, Pacijent pacijent) {
         super(parent, modal);
         
         this.mod = mod;
@@ -51,6 +56,8 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         
         initComponents();
         organization();
+        setMod();
+        fillCmbGrad();
         
         if(this.mod.equals(PacijentDetaljiFormMod.DETALJI) || this.mod.equals(PacijentDetaljiFormMod.PROMENI)){
             popuniPolja();
@@ -71,6 +78,7 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         innerPanel = new javax.swing.JPanel();
         naslovPanel = new javax.swing.JPanel();
         lblNaslov = new javax.swing.JLabel();
+        lblIzmeniEmoji = new javax.swing.JLabel();
         detaljiPanel = new javax.swing.JPanel();
         lblIme = new javax.swing.JLabel();
         lblId = new javax.swing.JLabel();
@@ -90,7 +98,6 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         cmbGrad = new javax.swing.JComboBox<>();
         btnPanel = new javax.swing.JPanel();
         btnSacuvaj = new javax.swing.JButton();
-        btnZatvori = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -105,6 +112,15 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         lblNaslov.setFont(new java.awt.Font("Arial Narrow", 1, 24)); // NOI18N
         lblNaslov.setText("jLabel1");
 
+        lblIzmeniEmoji.setFont(new java.awt.Font("Segoe UI Emoji", 1, 24)); // NOI18N
+        lblIzmeniEmoji.setText("jLabel1");
+        lblIzmeniEmoji.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        lblIzmeniEmoji.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblIzmeniEmojiMouseClicked(evt);
+            }
+        });
+
         javax.swing.GroupLayout naslovPanelLayout = new javax.swing.GroupLayout(naslovPanel);
         naslovPanel.setLayout(naslovPanelLayout);
         naslovPanelLayout.setHorizontalGroup(
@@ -112,13 +128,17 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
             .addGroup(naslovPanelLayout.createSequentialGroup()
                 .addGap(148, 148, 148)
                 .addComponent(lblNaslov)
+                .addGap(18, 18, 18)
+                .addComponent(lblIzmeniEmoji)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         naslovPanelLayout.setVerticalGroup(
             naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(naslovPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblNaslov)
+                .addGroup(naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNaslov)
+                    .addComponent(lblIzmeniEmoji))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -257,13 +277,12 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         btnSacuvaj.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
         btnSacuvaj.setForeground(new java.awt.Color(255, 255, 255));
         btnSacuvaj.setText("Sačuvaj");
-        btnSacuvaj.setPreferredSize(new java.awt.Dimension(120, 34));
-
-        btnZatvori.setBackground(new java.awt.Color(51, 153, 255));
-        btnZatvori.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
-        btnZatvori.setForeground(new java.awt.Color(255, 255, 255));
-        btnZatvori.setText("Zatvori");
-        btnZatvori.setPreferredSize(new java.awt.Dimension(120, 34));
+        btnSacuvaj.setPreferredSize(new java.awt.Dimension(180, 50));
+        btnSacuvaj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSacuvajActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout btnPanelLayout = new javax.swing.GroupLayout(btnPanel);
         btnPanel.setLayout(btnPanelLayout);
@@ -272,17 +291,13 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
             .addGroup(btnPanelLayout.createSequentialGroup()
                 .addGap(69, 69, 69)
                 .addComponent(btnSacuvaj, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnZatvori, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(61, 61, 61))
+                .addContainerGap(127, Short.MAX_VALUE))
         );
         btnPanelLayout.setVerticalGroup(
             btnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(btnPanelLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
-                .addGroup(btnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnSacuvaj, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnZatvori, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(btnSacuvaj, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(34, Short.MAX_VALUE))
         );
 
@@ -307,7 +322,7 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
                 .addComponent(detaljiPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(72, Short.MAX_VALUE))
+                .addContainerGap(43, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
@@ -341,11 +356,59 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnSacuvajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSacuvajActionPerformed
+        // TODO add your handling code here:
+        String ime = txtIme.getText().trim();
+        String prezime = txtPrezime.getText().trim();
+        LocalDate datumRodjenja = dpDatumRodjenja.getDate();
+        Pol pol = cmbPol.getSelectedItem().toString().equalsIgnoreCase("muški") ? Pol.MUSKI : Pol.ZENSKI;
+        String kontakt = txtKontakt.getText().trim();
+        Grad grad = (Grad) cmbGrad.getSelectedItem();
+
+        pacijent = new Pacijent();
+        pacijent.setIme(ime);
+        pacijent.setPrezime(prezime);
+        pacijent.setDatumRodjenja(datumRodjenja);
+        pacijent.setPol(pol);
+        pacijent.setKontakt(kontakt);
+        pacijent.setGrad(grad);
+
+        if(mod.equals(PacijentDetaljiFormMod.DODAJ)){
+            try {
+                pacijent = controller.ubaciPacijent(pacijent);
+                JOptionPane.showMessageDialog(this, "Uspešno ubačen pacijent.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
+                mod = PacijentDetaljiFormMod.DETALJI;
+                setMod();
+                popuniPolja();
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        if(mod.equals(PacijentDetaljiFormMod.PROMENI)){
+            pacijent.setIdPacijenta(Long.valueOf((txtId.getText() != null && !txtId.getText().isEmpty()) ? txtId.getText() : null));
+            try{
+                pacijent = controller.promeniPacijent(pacijent);
+                JOptionPane.showMessageDialog(this, "Uspešno ažuriran pacijent.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
+                mod = PacijentDetaljiFormMod.DETALJI;
+                setMod();
+                popuniPolja();
+            }catch(Exception ex){
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }//GEN-LAST:event_btnSacuvajActionPerformed
+
+    private void lblIzmeniEmojiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblIzmeniEmojiMouseClicked
+        // TODO add your handling code here:
+        mod = PacijentDetaljiFormMod.PROMENI;
+        setMod();
+        popuniPolja();
+    }//GEN-LAST:event_lblIzmeniEmojiMouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel btnPanel;
     private javax.swing.JButton btnSacuvaj;
-    private javax.swing.JButton btnZatvori;
     private javax.swing.JComboBox<String> cmbGrad;
     private javax.swing.JComboBox<String> cmbPol;
     private javax.swing.JPanel datumRodjenjaPanel;
@@ -355,6 +418,7 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
     private javax.swing.JLabel lblGrad;
     private javax.swing.JLabel lblId;
     private javax.swing.JLabel lblIme;
+    private javax.swing.JLabel lblIzmeniEmoji;
     private javax.swing.JLabel lblKontakt;
     private javax.swing.JLabel lblNaslov;
     private javax.swing.JLabel lblPol;
@@ -367,27 +431,9 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
     private javax.swing.JTextField txtKontakt;
     private javax.swing.JTextField txtPrezime;
     private javax.swing.JTextField txtStarost;
-    private javax.swing.JPanel txtStarost1;
     // End of variables declaration//GEN-END:variables
 
     private void organization() {
-        switch (mod) {
-            case DETALJI:
-                setTitle("Detalji pacijenta");
-                lblNaslov.setText("Pacijent " + pacijent.getIme() + " " + pacijent.getPrezime());
-                break;
-            case DODAJ:
-                setTitle("Dodaj pacijenta");
-                lblNaslov.setText("Ubacite informacije o novom pacijentu");
-                break;
-            case PROMENI:
-                setTitle("Izmeni pacijenta");
-                lblNaslov.setText("Izmenite informacije o pacijentu");
-                break;
-            default:
-                setTitle("");
-                break;
-        }
         setLocationRelativeTo(getParent());
         
         panel.removeAll();
@@ -397,8 +443,9 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         innerPanel.setLayout(new BorderLayout(0, 10));
         
         naslovPanel.removeAll();
-        naslovPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 4));
-        naslovPanel.add(lblNaslov);
+        naslovPanel.setLayout(new BorderLayout(8, 0));
+        naslovPanel.add(lblNaslov, BorderLayout.WEST);
+        naslovPanel.add(lblIzmeniEmoji, BorderLayout.EAST);
         
         detaljiPanel.removeAll();
         detaljiPanel.setLayout(new GridBagLayout());
@@ -416,17 +463,6 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         datumRodjenjaPanel.removeAll();
         datumRodjenjaPanel.setLayout(new BorderLayout());
         datumRodjenjaPanel.add(dpDatumRodjenja, BorderLayout.CENTER);
-        if(mod.equals(PacijentDetaljiFormMod.DETALJI)){
-            dpDatumRodjenja.setEnabled(false);
-            cmbPol.setEnabled(false);
-            cmbGrad.setEnabled(false);
-            txtIme.setEditable(false);
-            txtPrezime.setEditable(false);
-            txtStarost.setEditable(false);
-            txtKontakt.setEditable(false);
-            
-            btnPanel.setVisible(false);
-        }
         
         dodajRed(detaljiPanel, gbc, 0, lblId, txtId);
         dodajRed(detaljiPanel, gbc, 1, lblIme, txtIme);
@@ -440,7 +476,6 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         btnPanel.removeAll();
         btnPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 4));
         btnPanel.add(btnSacuvaj);
-        btnPanel.add(btnZatvori);
         
         innerPanel.add(naslovPanel, BorderLayout.NORTH);
         innerPanel.add(detaljiPanel, BorderLayout.CENTER);
@@ -463,6 +498,60 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         gbc.weightx = 1.0;
         gbc.fill = GridBagConstraints.HORIZONTAL;
         container.add(comp, gbc);
+    }
+    
+    private void setMod(){
+        switch (mod) {
+            case DETALJI:
+                setTitle("Detalji pacijenta");
+                lblNaslov.setText("Pacijent " + pacijent.getIme() + " " + pacijent.getPrezime());
+                lblIzmeniEmoji.setVisible(true);
+                lblIzmeniEmoji.setText("\u270E");
+                
+                dpDatumRodjenja.setEnabled(false);
+                cmbPol.setEnabled(false);
+                cmbGrad.setEnabled(false);
+                txtIme.setEditable(false);
+                txtPrezime.setEditable(false);
+                txtStarost.setEditable(false);
+                txtKontakt.setEditable(false);
+
+                btnPanel.setVisible(false);
+                lblStarost.setVisible(true);
+                txtStarost.setVisible(true);
+                
+                break;
+            case DODAJ:
+                setTitle("Dodaj pacijenta");
+                lblNaslov.setText("Ubacite informacije o novom pacijentu");
+                lblIzmeniEmoji.setVisible(false);
+                
+                lblStarost.setVisible(false);
+                txtStarost.setVisible(false);
+                
+                break;
+            case PROMENI:
+                setTitle("Izmeni pacijenta");
+                lblNaslov.setText("Izmenite informacije o pacijentu " + pacijent.getIme() + " " + pacijent.getPrezime());
+                lblIzmeniEmoji.setVisible(false);
+                
+                dpDatumRodjenja.setEnabled(true);
+                cmbPol.setEnabled(true);
+                cmbGrad.setEnabled(true);
+                txtIme.setEditable(true);
+                txtPrezime.setEditable(true);
+                txtStarost.setEditable(true);
+                txtKontakt.setEditable(true);
+                
+                btnPanel.setVisible(true);
+                
+                lblStarost.setVisible(false);
+                txtStarost.setVisible(false);
+                break;
+            default:
+                setTitle("");
+                break;
+        }
     }
 
     private void popuniPolja() {
@@ -490,5 +579,27 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         
         
     }
+
+    private void fillCmbGrad() {
+        List<Grad> gradovi = null;
+        try {
+            gradovi = controller.vratiListuSviGrad();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+        }
+        if(gradovi != null && !gradovi.isEmpty()){
+            DefaultComboBoxModel model = new DefaultComboBoxModel();
+            model.addAll(gradovi);
+            cmbGrad.setModel(model);
+        }
+    }
+
+    @Override
+    public void dispose() {
+        ((PacijentiForm)getParent()).fillTable();
+        super.dispose();
+    }
+    
+    
     
 }

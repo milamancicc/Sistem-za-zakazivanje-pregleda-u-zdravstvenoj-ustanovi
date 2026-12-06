@@ -13,7 +13,6 @@ import domain.Usluga;
 import domain.filter.PacijentFilter;
 import java.io.IOException;
 import java.sql.*;
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -165,6 +164,48 @@ public class DatabaseRepository {
             ps.execute();
         }catch(Exception ex){
             throw new Exception("Greška prilikom ažuriranja pregleda u bazi.");
+        }
+    }
+    
+    public Pacijent ubaciPacijent(Pacijent pacijent) throws Exception{
+        try{
+            String query = "INSERT INTO pacijent (ime, prezime, datumRodjenja, pol, godine, kontakt, zipkod) VALUES (?, ?, ?, ?, ?, ?, ?)";
+            PreparedStatement ps = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, pacijent.getIme());
+            ps.setString(2, pacijent.getPrezime());
+            ps.setDate(3, Date.valueOf(pacijent.getDatumRodjenja()));
+            ps.setString(4, pacijent.getPol().toString());
+            ps.setInt(5, pacijent.getGodine());
+            ps.setString(6, pacijent.getKontakt());
+            ps.setLong(7, pacijent.getGrad().getZipkod());
+            
+            ps.executeUpdate();
+            ResultSet rs = ps.getGeneratedKeys();
+            if(rs.next())
+                pacijent.setIdPacijenta(rs.getLong(1));
+            return pacijent;
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom ubacivanja pacijenta u bazu.");
+        }
+    }
+    
+    public Pacijent promeniPacijent(Pacijent pacijent) throws Exception{
+        try{
+            String query = "UPDATE pacijent SET ime = ?, prezime = ?, datumRodjenja = ?, pol = ?, godine = ?, kontakt = ?, zipkod = ? WHERE idPacijenta = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, pacijent.getIme());
+            ps.setString(2, pacijent.getPrezime());
+            ps.setDate(3, Date.valueOf(pacijent.getDatumRodjenja()));
+            ps.setString(4, pacijent.getPol().toString());
+            ps.setInt(5, pacijent.getGodine());
+            ps.setString(6, pacijent.getKontakt());
+            ps.setLong(7, pacijent.getGrad().getZipkod());
+            ps.setLong(8, pacijent.getIdPacijenta());
+            
+            ps.execute();
+            return pacijent;
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom ažuriranja podataka pacijenta u bazi.");
         }
     }
     

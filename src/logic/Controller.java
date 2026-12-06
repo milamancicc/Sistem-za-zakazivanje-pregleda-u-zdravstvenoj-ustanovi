@@ -11,6 +11,8 @@ import domain.Pregled;
 import domain.StavkaPregleda;
 import domain.Usluga;
 import domain.filter.PacijentFilter;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import repository.DatabaseRepository;
 
@@ -49,10 +51,7 @@ public class Controller {
             }
             return doktor;
         }finally{
-            try{
-                databaseRepository.disconnect();
-            }catch(Exception ex){
-            }
+            databaseRepository.disconnect();
         }
         
     }
@@ -62,10 +61,7 @@ public class Controller {
             databaseRepository.connect();
             return databaseRepository.vratiListuPregled(doktor);
         }finally{
-            try{
-                databaseRepository.disconnect();
-            }catch(Exception ex){
-            }
+            databaseRepository.disconnect();
         }
     }
     
@@ -119,15 +115,84 @@ public class Controller {
         }
     }    
     
+    public Pacijent ubaciPacijent(Pacijent pacijent) throws Exception{
+        if(pacijent == null)
+            throw new Exception("Podaci o pacijentu nisu prosleđeni.");
+        if(pacijent.getIme() == null || pacijent.getIme().isEmpty())
+            throw new Exception("Ime pacijenta je obavezno polje");
+        if(pacijent.getPrezime()== null || pacijent.getPrezime().isEmpty())
+            throw new Exception("Prezime pacijenta je obavezno polje");
+        if(pacijent.getDatumRodjenja()== null)
+            throw new Exception("Datum rođenja pacijenta je obavezno polje");
+        if(pacijent.getDatumRodjenja().isAfter(LocalDate.now()))
+            throw new Exception("Nevalidan datum rođenja.");
+        if(pacijent.getPol()== null)
+            throw new Exception("Pol pacijenta je obavezno polje");
+        if(pacijent.getIme() == null || pacijent.getIme().isEmpty())
+            throw new Exception("Ime pacijenta je obavezno polje");
+        if(pacijent.getGrad() == null)
+            throw new Exception("Niste izabrali grad.");
+        int godine = (int) ChronoUnit.YEARS.between(pacijent.getDatumRodjenja(), LocalDate.now());
+        if(godine > 120)
+            throw new Exception("Nevalidan datum rođenja");
+        pacijent.setGodine(godine);
+        
+        try{
+            databaseRepository.connect();
+            databaseRepository.ubaciPacijent(pacijent);
+            databaseRepository.commit();
+            return pacijent;
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public Pacijent promeniPacijent(Pacijent pacijent) throws Exception{
+        if(pacijent == null)
+            throw new Exception("Podaci o pacijentu nisu prosleđeni.");
+        if(pacijent.getIdPacijenta() == null)
+            throw new Exception("ID pacijenta je obavezan.");
+        if(pacijent.getIme() == null || pacijent.getIme().isEmpty())
+            throw new Exception("Ime pacijenta je obavezno polje");
+        if(pacijent.getPrezime()== null || pacijent.getPrezime().isEmpty())
+            throw new Exception("Prezime pacijenta je obavezno polje");
+        if(pacijent.getDatumRodjenja()== null)
+            throw new Exception("Datum rođenja pacijenta je obavezno polje");
+        if(pacijent.getDatumRodjenja().isAfter(LocalDate.now()))
+            throw new Exception("Nevalidan datum rođenja.");
+        if(pacijent.getPol()== null)
+            throw new Exception("Pol pacijenta je obavezno polje");
+        if(pacijent.getIme() == null || pacijent.getIme().isEmpty())
+            throw new Exception("Ime pacijenta je obavezno polje");
+        if(pacijent.getGrad() == null)
+            throw new Exception("Niste izabrali grad.");
+        int godine = (int) ChronoUnit.YEARS.between(pacijent.getDatumRodjenja(), LocalDate.now());
+        if(godine > 120)
+            throw new Exception("Nevalidan datum rođenja");
+        pacijent.setGodine(godine);
+        
+        try{
+            databaseRepository.connect();
+            databaseRepository.promeniPacijent(pacijent);
+            databaseRepository.commit();
+            return pacijent;
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
     public List<Pacijent> vratiListuSviPacijent() throws Exception{
         try{
             databaseRepository.connect();
             return databaseRepository.vratiListuSviPacijent();
         }finally{
-            try{
-                databaseRepository.disconnect();
-            }catch(Exception ex){
-            }
+            databaseRepository.disconnect();
         }
     }
     
@@ -136,10 +201,7 @@ public class Controller {
             databaseRepository.connect();
             return databaseRepository.vratiListuSviUsluga();
         }finally{
-            try{
-                databaseRepository.disconnect();
-            }catch(Exception ex){
-            }
+            databaseRepository.disconnect();
         }
     }
     
@@ -159,10 +221,11 @@ public class Controller {
         try{
             databaseRepository.connect();
             List<Grad> gradovi = databaseRepository.vratiListuSviGrad();
-            databaseRepository.disconnect();
             return gradovi;
         }catch(Exception ex){
             throw ex;
+        }finally{
+            databaseRepository.disconnect();
         }
     }
     
@@ -170,10 +233,11 @@ public class Controller {
         try{
             databaseRepository.connect();
             List<Grad> gradovi = databaseRepository.pretraziGrad(kriterijum);
-            databaseRepository.disconnect();
             return gradovi;
         }catch(Exception ex){
             throw ex;
+        }finally{
+            databaseRepository.disconnect();
         }
     }
     
@@ -237,10 +301,11 @@ public class Controller {
             }
             
             List<Pacijent> pacijenti = databaseRepository.vratiListuPacijent(filter);
-            databaseRepository.disconnect();
             return pacijenti;
         }catch(Exception ex){
             throw ex;
+        }finally{
+            databaseRepository.disconnect();
         }
     }
     

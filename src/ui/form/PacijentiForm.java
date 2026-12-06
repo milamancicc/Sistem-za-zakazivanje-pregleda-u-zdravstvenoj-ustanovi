@@ -19,6 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import logic.Controller;
 import ui.components.PacijentiTableModel;
+import ui.util.PacijentDetaljiFormMod;
 
 /**
  *
@@ -279,12 +280,22 @@ public class PacijentiForm extends javax.swing.JDialog {
         btnDodaj.setForeground(new java.awt.Color(255, 255, 255));
         btnDodaj.setText("Dodaj");
         btnDodaj.setPreferredSize(new java.awt.Dimension(130, 40));
+        btnDodaj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDodajActionPerformed(evt);
+            }
+        });
 
         btnIzmeni.setBackground(new java.awt.Color(51, 153, 255));
         btnIzmeni.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
         btnIzmeni.setForeground(new java.awt.Color(255, 255, 255));
         btnIzmeni.setText("Izmeni");
         btnIzmeni.setPreferredSize(new java.awt.Dimension(130, 40));
+        btnIzmeni.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIzmeniActionPerformed(evt);
+            }
+        });
 
         btnObrisi.setBackground(new java.awt.Color(51, 153, 255));
         btnObrisi.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
@@ -438,7 +449,32 @@ public class PacijentiForm extends javax.swing.JDialog {
 
     private void btnDetaljiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDetaljiActionPerformed
         // TODO add your handling code here:
+        Pacijent pacijent = null;
+        try {
+            pacijent = pacijenti.get(tblPacijenti.getSelectedRow());
+        } catch (IndexOutOfBoundsException e) {
+            JOptionPane.showMessageDialog(this, "Nije odabran pacijent.", "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
+        }            
+        new PacijentDetaljiForm(this, true, PacijentDetaljiFormMod.DETALJI, pacijent).setVisible(true);
     }//GEN-LAST:event_btnDetaljiActionPerformed
+
+    private void btnDodajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodajActionPerformed
+        // TODO add your handling code here:
+        new PacijentDetaljiForm(this, true, PacijentDetaljiFormMod.DODAJ, null).setVisible(true);
+    }//GEN-LAST:event_btnDodajActionPerformed
+
+    private void btnIzmeniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIzmeniActionPerformed
+        // TODO add your handling code here:
+        Pacijent pacijent = null;
+        try {
+            pacijent = pacijenti.get(tblPacijenti.getSelectedRow());
+        } catch (IndexOutOfBoundsException e) {
+            JOptionPane.showMessageDialog(this, "Nije odabran pacijent.", "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
+        }   
+        new PacijentDetaljiForm(this, true, PacijentDetaljiFormMod.PROMENI, pacijent).setVisible(true);
+    }//GEN-LAST:event_btnIzmeniActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -470,7 +506,7 @@ public class PacijentiForm extends javax.swing.JDialog {
     private javax.swing.JTextField txtPretraga;
     // End of variables declaration//GEN-END:variables
 
-    private void fillTable() {
+    public void fillTable() {
         try{
             pacijenti = controller.vratiListuSviPacijent();
             tblPacijenti.setModel(new PacijentiTableModel(pacijenti));
