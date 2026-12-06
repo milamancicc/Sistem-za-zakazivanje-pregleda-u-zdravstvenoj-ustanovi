@@ -17,6 +17,7 @@ import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.ListSelectionModel;
 import logic.Controller;
 import ui.components.PacijentiTableModel;
 import ui.util.PacijentDetaljiFormMod;
@@ -557,6 +558,10 @@ public class PacijentiForm extends javax.swing.JDialog {
         
         jScrollPane1.setViewportView(tblPacijenti);
         jScrollPane1.getViewport().setBackground(Color.WHITE);
+        
+        tblPacijenti.getTableHeader().setOpaque(true);
+        tblPacijenti.getTableHeader().setBackground(Color.white);
+        tblPacijenti.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         btnPanel.removeAll();
         btnPanel.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 10));

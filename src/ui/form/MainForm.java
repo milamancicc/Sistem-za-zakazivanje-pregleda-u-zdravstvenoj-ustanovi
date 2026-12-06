@@ -19,6 +19,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import javax.swing.Box;
+import javax.swing.ListSelectionModel;
 
 /**
  *
@@ -373,6 +374,7 @@ public class MainForm extends javax.swing.JFrame {
         jScrollPane1.getViewport().setBackground(Color.WHITE);
         
         tblPregledi.setRowHeight(28);
+        tblPregledi.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         tblPanel.add(jScrollPane1, BorderLayout.CENTER);
         

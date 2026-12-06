@@ -12,9 +12,11 @@ import domain.StavkaPregleda;
 import domain.Usluga;
 import domain.filter.PacijentFilter;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import repository.DatabaseRepository;
+import java.sql.SQLIntegrityConstraintViolationException;
 
 /**
  *
@@ -74,6 +76,8 @@ public class Controller {
             throw new Exception("Morate uneti oznaku ordinacije.");
         if(pregled.getDatumIVreme() == null)
             throw new Exception("Morate izabrati datum i vreme pregleda.");
+        if(LocalDateTime.now().isAfter(pregled.getDatumIVreme()))
+            throw new Exception("Datum mora biti u budućnosti.");
         try{
             databaseRepository.connect();
             databaseRepository.ubaciPregled(pregled);
@@ -242,6 +246,10 @@ public class Controller {
     }
     
     public void ubaciGrad(Grad grad) throws Exception{
+        if(grad.getNaziv() == null || grad.getNaziv().isEmpty())
+            throw new Exception("Niste uneli naziv grada.");
+        if(grad.getZipkod() == null)
+            throw new Exception("Niste uneli zipkod");
         try{
             databaseRepository.connect();
             databaseRepository.ubaciGrad(grad);
@@ -256,6 +264,10 @@ public class Controller {
     
     
     public void promeniGrad(Grad grad, String naziv, Long zipkod) throws Exception{
+        if(grad.getNaziv() == null || grad.getNaziv().isEmpty())
+            throw new Exception("Niste uneli naziv grada.");
+        if(grad.getZipkod() == null)
+            throw new Exception("Niste uneli zipkod");
         try{
             databaseRepository.connect();
             databaseRepository.promeniGrad(grad, naziv, zipkod);

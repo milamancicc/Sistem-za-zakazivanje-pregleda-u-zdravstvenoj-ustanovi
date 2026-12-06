@@ -1,5 +1,8 @@
 
+import domain.Grad;
 import logic.Controller;
+import ui.form.DodajGradForm;
+import ui.form.GradForm;
 import ui.form.KreirajPregledForm;
 import ui.form.LoginForm;
 import ui.form.MainForm;
@@ -23,8 +26,8 @@ public class App {
      */
     public static void main(String[] args) throws Exception {
         // TODO code application logic here
-        new LoginForm().setVisible(true);
-//        new PacijentDetaljiForm(null, true, PacijentDetaljiFormMod.DETALJI, Controller.getInstance().vratiListuSviPacijent().get(0)).setVisible(true);
+//        new LoginForm().setVisible(true);
+        new DodajGradForm(null, true, null).setVisible(true);
     }
     
 }

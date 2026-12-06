@@ -7,6 +7,10 @@ package ui.form;
 import domain.Grad;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -15,6 +19,7 @@ import logic.Controller;
 import ui.components.GradoviTableModel;
 
 import java.sql.SQLIntegrityConstraintViolationException;
+import javax.swing.ListSelectionModel;
 import javax.swing.ScrollPaneLayout;
 
 
@@ -25,32 +30,16 @@ import javax.swing.ScrollPaneLayout;
 public class GradForm extends javax.swing.JDialog {
 
     private List<Grad> gradovi;
+    private final Controller controller = Controller.getInstance();
     
     /**
      * Creates new form GradForm
      */
     public GradForm(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
-        setTitle("Gradovi");
-        setLocationRelativeTo(null);
         initComponents();
-        
-        
-        infoPanel.removeAll();
-        infoPanel.setLayout(new BorderLayout(12, 12));
-        infoPanel.add(pretragaPanel, BorderLayout.NORTH);
-        infoPanel.add(tblPanel, BorderLayout.CENTER);
-        infoPanel.add(buttonPanel, BorderLayout.SOUTH);
-        
-        tblPanel.removeAll();
-        tblPanel.setLayout(new BorderLayout());
-        tblPanel.add(jScrollPane1, BorderLayout.CENTER);
-        
-        
+        organization();
                 
-        tblGradovi.getTableHeader().setOpaque(true);
-        tblGradovi.getTableHeader().setBackground(Color.white);
-        
         fillTable();
     }
 
@@ -63,16 +52,15 @@ public class GradForm extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Panel = new javax.swing.JPanel();
-        infoPanel = new javax.swing.JPanel();
+        panel = new javax.swing.JPanel();
+        innerPanel = new javax.swing.JPanel();
         tblPanel = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblGradovi = new javax.swing.JTable();
         pretragaPanel = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
         txtPretraga = new javax.swing.JTextField();
         btnPretrazi = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btnPrikaziSve = new javax.swing.JButton();
         buttonPanel = new javax.swing.JPanel();
         btnDodaj = new javax.swing.JButton();
         btnIzmeni = new javax.swing.JButton();
@@ -80,10 +68,12 @@ public class GradForm extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        Panel.setBackground(new java.awt.Color(18, 23, 42));
+        panel.setBackground(new java.awt.Color(18, 23, 42));
+        panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
 
-        infoPanel.setBackground(new java.awt.Color(255, 255, 255));
+        innerPanel.setBackground(new java.awt.Color(255, 255, 255));
 
+        tblPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10));
         tblPanel.setOpaque(false);
 
         jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
@@ -102,6 +92,7 @@ public class GradForm extends javax.swing.JDialog {
             }
         ));
         tblGradovi.setOpaque(false);
+        tblGradovi.setRowHeight(26);
         jScrollPane1.setViewportView(tblGradovi);
 
         javax.swing.GroupLayout tblPanelLayout = new javax.swing.GroupLayout(tblPanel);
@@ -117,10 +108,14 @@ public class GradForm extends javax.swing.JDialog {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
+        pretragaPanel.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createTitledBorder(null, "Pretraga", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial Narrow", 1, 14)), javax.swing.BorderFactory.createEmptyBorder(0, 10, 0, 10))); // NOI18N
         pretragaPanel.setOpaque(false);
 
-        jLabel1.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
-        jLabel1.setText("Pretraga:");
+        txtPretraga.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPretragaActionPerformed(evt);
+            }
+        });
 
         btnPretrazi.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
         btnPretrazi.setText("Pretraži");
@@ -130,22 +125,25 @@ public class GradForm extends javax.swing.JDialog {
             }
         });
 
-        jButton2.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
-        jButton2.setText("Prikaži sve");
+        btnPrikaziSve.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        btnPrikaziSve.setText("Prikaži sve");
+        btnPrikaziSve.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPrikaziSveActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout pretragaPanelLayout = new javax.swing.GroupLayout(pretragaPanel);
         pretragaPanel.setLayout(pretragaPanelLayout);
         pretragaPanelLayout.setHorizontalGroup(
             pretragaPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pretragaPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1)
-                .addGap(18, 18, 18)
+                .addGap(76, 76, 76)
                 .addComponent(txtPretraga, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnPretrazi, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(8, 8, 8)
-                .addComponent(jButton2)
+                .addComponent(btnPrikaziSve)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pretragaPanelLayout.setVerticalGroup(
@@ -153,19 +151,20 @@ public class GradForm extends javax.swing.JDialog {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pretragaPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(pretragaPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
                     .addComponent(txtPretraga, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2)
+                    .addComponent(btnPrikaziSve)
                     .addComponent(btnPretrazi))
                 .addGap(36, 36, 36))
         );
 
+        buttonPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         buttonPanel.setOpaque(false);
 
         btnDodaj.setBackground(new java.awt.Color(51, 153, 255));
         btnDodaj.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnDodaj.setForeground(new java.awt.Color(255, 255, 255));
-        btnDodaj.setText("Dodaj novi");
+        btnDodaj.setText("Dodaj grad");
+        btnDodaj.setPreferredSize(new java.awt.Dimension(120, 30));
         btnDodaj.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDodajActionPerformed(evt);
@@ -176,6 +175,7 @@ public class GradForm extends javax.swing.JDialog {
         btnIzmeni.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnIzmeni.setForeground(new java.awt.Color(255, 255, 255));
         btnIzmeni.setText("Izmeni");
+        btnIzmeni.setPreferredSize(new java.awt.Dimension(120, 30));
         btnIzmeni.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnIzmeniActionPerformed(evt);
@@ -186,6 +186,7 @@ public class GradForm extends javax.swing.JDialog {
         btnObrisi.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnObrisi.setForeground(new java.awt.Color(255, 255, 255));
         btnObrisi.setText("Obriši");
+        btnObrisi.setPreferredSize(new java.awt.Dimension(120, 30));
         btnObrisi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnObrisiActionPerformed(evt);
@@ -210,27 +211,27 @@ public class GradForm extends javax.swing.JDialog {
             .addGroup(buttonPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(buttonPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnObrisi, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)
+                    .addComponent(btnObrisi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnIzmeni, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnDodaj, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
-        javax.swing.GroupLayout infoPanelLayout = new javax.swing.GroupLayout(infoPanel);
-        infoPanel.setLayout(infoPanelLayout);
-        infoPanelLayout.setHorizontalGroup(
-            infoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(infoPanelLayout.createSequentialGroup()
+        javax.swing.GroupLayout innerPanelLayout = new javax.swing.GroupLayout(innerPanel);
+        innerPanel.setLayout(innerPanelLayout);
+        innerPanelLayout.setHorizontalGroup(
+            innerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(innerPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(infoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(innerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(tblPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pretragaPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(buttonPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
-        infoPanelLayout.setVerticalGroup(
-            infoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(infoPanelLayout.createSequentialGroup()
+        innerPanelLayout.setVerticalGroup(
+            innerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(innerPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(pretragaPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -240,20 +241,20 @@ public class GradForm extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout PanelLayout = new javax.swing.GroupLayout(Panel);
-        Panel.setLayout(PanelLayout);
-        PanelLayout.setHorizontalGroup(
-            PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelLayout.createSequentialGroup()
+        javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
+        panel.setLayout(panelLayout);
+        panelLayout.setHorizontalGroup(
+            panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(infoPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(innerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        PanelLayout.setVerticalGroup(
-            PanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(PanelLayout.createSequentialGroup()
+        panelLayout.setVerticalGroup(
+            panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(infoPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(innerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -261,11 +262,11 @@ public class GradForm extends javax.swing.JDialog {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -275,7 +276,6 @@ public class GradForm extends javax.swing.JDialog {
         try {
             // TODO add your handling code here:
             String upit = txtPretraga.getText().trim().toLowerCase();
-            Controller controller = new Controller();
             gradovi = controller.pretraziGrad(upit);
             tblGradovi.setModel(new GradoviTableModel(gradovi));
         } catch (Exception ex) {
@@ -287,9 +287,7 @@ public class GradForm extends javax.swing.JDialog {
         // TODO add your handling code here:
         DodajGradForm form = new DodajGradForm(this, rootPaneCheckingEnabled, null);
         form.setVisible(true);
-        if(form.isUspesnoSacuvano()){
-            fillTable();
-        }
+        fillTable();
         
     }//GEN-LAST:event_btnDodajActionPerformed
 
@@ -302,8 +300,7 @@ public class GradForm extends javax.swing.JDialog {
             }else{
                 DodajGradForm form = new DodajGradForm(this, rootPaneCheckingEnabled, grad);
                 form.setVisible(true);
-                if(form.isUspesnoSacuvano())
-                    fillTable();
+                fillTable();
             }
         }catch(IndexOutOfBoundsException ex){
             JOptionPane.showMessageDialog(this, "Niste izabrali grad iz tabele", "Greška", JOptionPane.ERROR_MESSAGE);
@@ -315,13 +312,15 @@ public class GradForm extends javax.swing.JDialog {
     private void btnObrisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObrisiActionPerformed
         // TODO add your handling code here:
         try{
-            Grad grad = gradovi.get(tblGradovi.getSelectedRow());
-            if(grad == null){
-                JOptionPane.showMessageDialog(this, "Niste izabrali grad iz tabele", "Greška", JOptionPane.ERROR_MESSAGE);
-            }else{
-                new Controller().obrisiGrad(grad);
-                fillTable();
+            Grad grad = null;
+            try {
+                grad = gradovi.get(tblGradovi.getSelectedRow());
+            } catch (IndexOutOfBoundsException e) {
+                JOptionPane.showMessageDialog(this, "Nije odabran grad.", "Greška", JOptionPane.ERROR_MESSAGE);
+                return;
             }
+            controller.obrisiGrad(grad);
+            fillTable();
         }catch(SQLIntegrityConstraintViolationException ex){
             JOptionPane.showMessageDialog(this, "Ne možete da obrišete ovaj grad.", "Greška", JOptionPane.ERROR_MESSAGE);
         }
@@ -330,18 +329,26 @@ public class GradForm extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnObrisiActionPerformed
 
+    private void btnPrikaziSveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrikaziSveActionPerformed
+        // TODO add your handling code here:
+        fillTable();
+    }//GEN-LAST:event_btnPrikaziSveActionPerformed
+
+    private void txtPretragaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPretragaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPretragaActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel Panel;
     private javax.swing.JButton btnDodaj;
     private javax.swing.JButton btnIzmeni;
     private javax.swing.JButton btnObrisi;
     private javax.swing.JButton btnPretrazi;
+    private javax.swing.JButton btnPrikaziSve;
     private javax.swing.JPanel buttonPanel;
-    private javax.swing.JPanel infoPanel;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel innerPanel;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JPanel panel;
     private javax.swing.JPanel pretragaPanel;
     private javax.swing.JTable tblGradovi;
     private javax.swing.JPanel tblPanel;
@@ -358,6 +365,63 @@ public class GradForm extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
         }
         
+    }
+
+    private void organization() {
+        setTitle("Gradovi");
+        setLocationRelativeTo(getParent());
+        
+        panel.removeAll();
+        panel.setLayout(new BorderLayout());
+        
+        innerPanel.removeAll();
+        innerPanel.setLayout(new BorderLayout(0, 10));
+        
+        pretragaPanel.removeAll();
+        pretragaPanel.setLayout(new GridBagLayout());
+        
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(4, 4, 4, 4);
+        gbc.gridy = 0;
+        gbc.anchor = GridBagConstraints.WEST;
+
+        gbc.gridx = 1;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        pretragaPanel.add(txtPretraga, gbc);
+
+        gbc.gridx = 2;
+        gbc.weightx = 0.0;
+        gbc.fill = GridBagConstraints.NONE;
+        pretragaPanel.add(btnPretrazi, gbc);
+
+        gbc.gridx = 3;
+        gbc.weightx = 0.0;
+        gbc.fill = GridBagConstraints.NONE;
+        pretragaPanel.add(btnPrikaziSve, gbc);
+        
+        tblPanel.removeAll();
+        tblPanel.setLayout(new BorderLayout());
+        jScrollPane1.setViewportView(tblGradovi);
+        tblPanel.add(jScrollPane1, BorderLayout.CENTER);
+        
+        tblGradovi.getTableHeader().setOpaque(true);
+        tblGradovi.getTableHeader().setBackground(Color.white);
+        tblGradovi.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        
+        buttonPanel.removeAll();
+        buttonPanel.setLayout(new FlowLayout(FlowLayout.RIGHT, 8, 4));
+        buttonPanel.add(btnDodaj);
+        buttonPanel.add(btnIzmeni);
+        buttonPanel.add(btnObrisi);
+        
+        innerPanel.add(pretragaPanel, BorderLayout.NORTH);
+        innerPanel.add(tblPanel, BorderLayout.CENTER);
+        innerPanel.add(buttonPanel, BorderLayout.SOUTH);
+        
+        panel.add(innerPanel, BorderLayout.CENTER);
+        
+        setContentPane(panel);
     }
     
 

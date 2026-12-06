@@ -314,7 +314,7 @@ public class DatabaseRepository {
             }
             return gradovi;
         }catch(Exception ex){
-            throw ex;
+            throw new Exception("Greška prilikom pretraživanja gradova u bazi.");
         }
     }
     
@@ -326,7 +326,7 @@ public class DatabaseRepository {
             ps.setString(2, grad.getNaziv());
             ps.execute();
         }catch(Exception ex){
-            throw ex;
+            throw new Exception("Greška prilikom ubacivanja grada u bazu.");
         }
     }
     
@@ -340,7 +340,7 @@ public class DatabaseRepository {
             ps.setLong(3, grad.getZipkod());
             ps.execute();
         }catch(Exception ex){
-            throw ex;
+            throw new Exception("Greška prilikom ažuriranja podataka o gradu u bazi.");
         }
     }
     
