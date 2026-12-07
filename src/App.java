@@ -27,7 +27,7 @@ public class App {
     public static void main(String[] args) throws Exception {
         // TODO code application logic here
 //        new LoginForm().setVisible(true);
-        new DodajGradForm(null, true, null).setVisible(true);
+        new MainForm(Controller.getInstance().prijaviDoktor("mm1", "lozinka")).setVisible(true);
     }
     
 }

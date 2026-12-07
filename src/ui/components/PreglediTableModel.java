@@ -17,8 +17,8 @@ import javax.swing.table.AbstractTableModel;
  */
 public class PreglediTableModel extends AbstractTableModel{
     private List<Pregled> pregledi;
-    private String[] columnNames = {"ID", "Pacijent", "Datum", "Vreme", "Ordinacija"};
-    private Class[] columnClasses = {Long.class, String.class, LocalDate.class, LocalTime.class, String.class};
+    private String[] columnNames = {"ID", "Pacijent", "Datum", "Vreme", "Trajanje", "Ordinacija"};
+    private Class[] columnClasses = {Long.class, String.class, LocalDate.class, LocalTime.class,String.class, String.class};
 
     public PreglediTableModel(List<Pregled> pregledi) {
         this.pregledi = pregledi;
@@ -44,7 +44,8 @@ public class PreglediTableModel extends AbstractTableModel{
             case 1 -> pregled.getPacijent().getIme() + " " + pregled.getPacijent().getPrezime();
             case 2 -> LocalDate.of(pregled.getDatumIVreme().getYear(), pregled.getDatumIVreme().getMonth(), pregled.getDatumIVreme().getDayOfMonth());
             case 3 -> LocalTime.of(pregled.getDatumIVreme().getHour(), pregled.getDatumIVreme().getMinute());
-            case 4 -> pregled.getOznakaOrdinacije();
+            case 4 -> pregled.getUkupnoTrajanje() + " min";
+            case 5 -> pregled.getOznakaOrdinacije();
             default -> "n/a";
         };
     }

@@ -240,7 +240,10 @@ public class DodajGradForm extends javax.swing.JDialog {
             }
             this.dispose();
             
-        }catch(Exception ex){
+        }catch(SQLIntegrityConstraintViolationException ex){
+            JOptionPane.showMessageDialog(this, "Već postoji grad sa datim zipkodom.", "Greška", JOptionPane.ERROR_MESSAGE);
+        }
+        catch(Exception ex){
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnDodajActionPerformed

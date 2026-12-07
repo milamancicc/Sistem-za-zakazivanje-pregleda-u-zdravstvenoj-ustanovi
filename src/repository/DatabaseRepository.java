@@ -13,6 +13,7 @@ import domain.Usluga;
 import domain.filter.PacijentFilter;
 import java.io.IOException;
 import java.sql.*;
+import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -125,6 +126,79 @@ public class DatabaseRepository {
             return pregledi;
         }catch(Exception ex){
             throw new Exception("Greška prilikom učitavanja liste pregleda iz baze.");
+        }
+    }
+    
+    public List<Pregled> vratiListuPregled(String pretraga, LocalDate datum, int trajanjeOd, int trajanjeDo, Pacijent pacijent, Doktor doktor) throws Exception{
+        try{
+            String query = "SELECT * FROM pregled INNER JOIN pacijent p ON pregled.idPacijenta = p.idPacijenta WHERE " + 
+                    "(? IS NULL OR "
+                    + "CAST(idPregleda AS CHAR) LIKE ? OR "
+                    + "LOWER(oznakaOrdinacije) LIKE ?) AND "
+                    + "(? IS NULL OR DATE(datumIVreme) = ?) "
+                    + "AND ukupnoTrajanje >= ? AND "
+                    + "ukupnoTrajanje <= ? AND "
+                    + "(? IS NULL OR pregled.idPacijenta = ?) AND "
+                    + "(? IS NULL OR idDoktora = ?) "
+                    + "ORDER BY pregled.datumIVreme ASC";
+            PreparedStatement ps = connection.prepareStatement(query);
+            String pattern = (pretraga != null) ? pretraga + "%" : null;
+            ps.setString(1, pattern);
+            ps.setString(2, pattern);
+            ps.setString(3, pattern);
+            if(datum != null){
+                ps.setDate(4, Date.valueOf(datum));
+                ps.setDate(5, Date.valueOf(datum));
+            }else{
+                ps.setNull(4, Types.DATE);
+                ps.setNull(5, Types.DATE);
+            }
+            ps.setInt(6, trajanjeOd);
+            ps.setInt(7, trajanjeDo);
+            Long idPacijenta = (pacijent != null) ? pacijent.getIdPacijenta() : null;
+            Long idDoktora = (doktor != null) ? doktor.getIdDoktora(): null;
+            if(idPacijenta != null){
+                ps.setLong(8, idPacijenta);
+                ps.setLong(9, idPacijenta);
+            }
+            else{
+                ps.setNull(8, Types.BIGINT);
+                ps.setNull(9, Types.BIGINT);
+            }
+            if(idDoktora != null){
+                ps.setLong(10, idDoktora);
+                ps.setLong(11, idDoktora);
+            }
+            else{
+                ps.setNull(10, Types.BIGINT);
+                ps.setNull(11, Types.BIGINT);
+            }
+            
+            ResultSet rs = ps.executeQuery();
+            List<Pregled> pregledi = new ArrayList<>();
+            
+            while(rs.next()){
+                Pregled pregled = new Pregled();
+                pregled.setIdPregleda(rs.getLong("idPregleda"));
+                pregled.setDatumIVreme(rs.getTimestamp("datumIVreme").toLocalDateTime());
+                pregled.setOznakaOrdinacije(rs.getString("oznakaOrdinacije"));
+                pregled.setBrojUsluga(rs.getInt("brojUsluga"));
+                pregled.setUkupnoTrajanje(rs.getInt("ukupnoTrajanje"));
+                pregled.setNapomena(rs.getString("napomena"));
+                pregled.setDoktor(doktor);
+                Pacijent pac = new Pacijent();
+                pac.setIdPacijenta(rs.getLong("idPacijenta"));
+                pac.setIme(rs.getString("ime"));
+                pac.setPrezime(rs.getString("prezime"));
+                pregled.setPacijent(pac);
+                
+                pregledi.add(pregled);
+            }
+            return pregledi;
+            
+        }catch(Exception ex){
+            ex.printStackTrace();
+            throw new Exception("Greška prilikom pretraživanja pregleda po filterima.");
         }
     }
     
@@ -325,7 +399,10 @@ public class DatabaseRepository {
             ps.setLong(1, grad.getZipkod());
             ps.setString(2, grad.getNaziv());
             ps.execute();
-        }catch(Exception ex){
+        }catch(SQLIntegrityConstraintViolationException ex){
+            throw ex;
+        }
+        catch(Exception ex){
             throw new Exception("Greška prilikom ubacivanja grada u bazu.");
         }
     }
@@ -339,6 +416,8 @@ public class DatabaseRepository {
             ps.setLong(2, zipkod);
             ps.setLong(3, grad.getZipkod());
             ps.execute();
+        }catch(SQLIntegrityConstraintViolationException ex){
+            throw ex;
         }catch(Exception ex){
             throw new Exception("Greška prilikom ažuriranja podataka o gradu u bazi.");
         }

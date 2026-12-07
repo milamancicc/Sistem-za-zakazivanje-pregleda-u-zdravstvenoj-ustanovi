@@ -67,6 +67,21 @@ public class Controller {
         }
     }
     
+    public List<Pregled> vratiListuPregled(String pretraga, LocalDate datum, int trajanjeOd, int trajanjeDo, Pacijent pacijent, Doktor doktor) throws Exception{
+        if(pretraga == null || pretraga.isEmpty())
+            pretraga = null;
+        List<Pregled> pregledi = null;
+        try{
+            databaseRepository.connect();
+            pregledi = databaseRepository.vratiListuPregled(pretraga, datum, trajanjeOd, trajanjeDo, pacijent, doktor);
+            return pregledi;
+        }catch(Exception ex){
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
     public Pregled ubaciPregled(Pregled pregled) throws Exception{
         if(pregled == null)
             throw new Exception("Podaci o pregledu nisu prosleđeni.");
