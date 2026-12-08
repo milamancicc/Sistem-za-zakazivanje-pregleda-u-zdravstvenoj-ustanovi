@@ -106,6 +106,17 @@ public class Controller {
         }
     }
     
+    public Pregled pretraziPregled(Pregled pregled, Doktor doktor) throws Exception{
+        try{
+            databaseRepository.connect();
+            return databaseRepository.pretraziPregled(pregled, doktor);
+        }catch(Exception ex){
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
     public Pregled promeniPregled(Pregled pregled, List<StavkaPregleda> stavkePregleda) throws Exception{
         if(pregled == null)
             throw new Exception("Podaci o pregledu nisu prosleđeni.");
@@ -229,6 +240,44 @@ public class Controller {
             databaseRepository.connect();
             databaseRepository.ubaciStavkaPregleda(stavkaPregleda);
             databaseRepository.commit();
+        }catch(Exception ex){
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void promeniStavkaPregleda(StavkaPregleda stavkaPregleda) throws Exception{
+        try{
+            databaseRepository.connect();
+            databaseRepository.promeniStavkaPregleda(stavkaPregleda);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void obrisiStavkaPregleda(StavkaPregleda stavkaPregleda) throws Exception{
+        try{
+            databaseRepository.connect();
+            databaseRepository.obrisiStavkaPregleda(stavkaPregleda);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public List<StavkaPregleda> vratiListuStavkaPregleda(Pregled pregled) throws Exception{
+        try{
+            databaseRepository.connect();
+            List<StavkaPregleda> stavke = databaseRepository.vratiListuStavkaPregleda(pregled);
+            return stavke;
         }catch(Exception ex){
             throw ex;
         }finally{

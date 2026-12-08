@@ -20,7 +20,7 @@ import javax.swing.JPanel;
 import javax.swing.ListSelectionModel;
 import logic.Controller;
 import ui.components.PacijentiTableModel;
-import ui.util.PacijentDetaljiFormMod;
+import ui.util.Mod;
 
 /**
  *
@@ -457,12 +457,12 @@ public class PacijentiForm extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this, "Nije odabran pacijent.", "Greška", JOptionPane.ERROR_MESSAGE);
             return;
         }            
-        new PacijentDetaljiForm(this, true, PacijentDetaljiFormMod.DETALJI, pacijent).setVisible(true);
+        new PacijentDetaljiForm(this, true, Mod.DETALJI, pacijent).setVisible(true);
     }//GEN-LAST:event_btnDetaljiActionPerformed
 
     private void btnDodajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodajActionPerformed
         // TODO add your handling code here:
-        new PacijentDetaljiForm(this, true, PacijentDetaljiFormMod.DODAJ, null).setVisible(true);
+        new PacijentDetaljiForm(this, true, Mod.DODAJ, null).setVisible(true);
     }//GEN-LAST:event_btnDodajActionPerformed
 
     private void btnIzmeniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIzmeniActionPerformed
@@ -474,7 +474,7 @@ public class PacijentiForm extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this, "Nije odabran pacijent.", "Greška", JOptionPane.ERROR_MESSAGE);
             return;
         }   
-        new PacijentDetaljiForm(this, true, PacijentDetaljiFormMod.PROMENI, pacijent).setVisible(true);
+        new PacijentDetaljiForm(this, true, Mod.PROMENI, pacijent).setVisible(true);
     }//GEN-LAST:event_btnIzmeniActionPerformed
 
 

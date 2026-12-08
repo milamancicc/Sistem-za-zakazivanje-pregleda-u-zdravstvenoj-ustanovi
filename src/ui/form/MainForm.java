@@ -22,10 +22,14 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import javax.swing.Box;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
+import ui.util.Mod;
 
 /**
  *
@@ -33,6 +37,7 @@ import javax.swing.ListSelectionModel;
  */
 public class MainForm extends javax.swing.JFrame {
     private Doktor doktor;
+    List<Pregled> pregledi;
     private final Controller controller = Controller.getInstance();
     
     private DatePicker dpDatum;
@@ -48,6 +53,7 @@ public class MainForm extends javax.swing.JFrame {
         lblSpecijalizacija.setText("Zvanje: " + doktor.getZvanje());
         initTable(this.doktor);
         fillCmb();
+        makeDoubleClickListener();
     }
 
     /**
@@ -176,7 +182,7 @@ public class MainForm extends javax.swing.JFrame {
             }
         ));
         tblPregledi.setOpaque(false);
-        tblPregledi.setSelectionBackground(new java.awt.Color(255, 255, 255));
+        tblPregledi.setSelectionBackground(new java.awt.Color(227, 233, 243));
         jScrollPane1.setViewportView(tblPregledi);
 
         javax.swing.GroupLayout tblPanelLayout = new javax.swing.GroupLayout(tblPanel);
@@ -516,7 +522,6 @@ public class MainForm extends javax.swing.JFrame {
         int trajanjeOd = (int) spinTrajanjeOd.getValue();
         int trajanjeDo = (int) spinTrajanjeDo.getValue();
         Pacijent pacijent = (Pacijent) cmbPacijent.getSelectedItem();
-        List<Pregled> pregledi = null;
         try{
             pregledi = controller.vratiListuPregled(pretraga, datum, trajanjeOd, trajanjeDo, pacijent, doktor);
         }catch(Exception ex){
@@ -578,7 +583,7 @@ public class MainForm extends javax.swing.JFrame {
 
     public void initTable(Doktor doktor) {
         try {
-            List<Pregled> pregledi = controller.vratiListuPregled(doktor);
+            pregledi = controller.vratiListuPregled(doktor);
             if(pregledi == null || pregledi.isEmpty()){
                 lblNemaPregleda.setVisible(true);
                 lblNemaPregleda.setText("Nemate preglede.");
@@ -755,5 +760,21 @@ public class MainForm extends javax.swing.JFrame {
         DefaultComboBoxModel cmbmPacijenti = new DefaultComboBoxModel();
         cmbmPacijenti.addAll(pacijenti);
         cmbPacijent.setModel(cmbmPacijenti);
+    }
+
+    private void makeDoubleClickListener() {
+        tblPregledi.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if(e.getClickCount() == 2 && SwingUtilities.isLeftMouseButton(e)){
+                    int viewRow = tblPregledi.rowAtPoint(e.getPoint());
+                    if(viewRow >= 0){
+                        Pregled pregled = pregledi.get(tblPregledi.getSelectedRow());
+                        new PregledDetaljiForm(MainForm.this, true, pregled, doktor).setVisible(true);
+                        initTable(doktor);
+                    }
+                }
+            }
+        });
     }
 }

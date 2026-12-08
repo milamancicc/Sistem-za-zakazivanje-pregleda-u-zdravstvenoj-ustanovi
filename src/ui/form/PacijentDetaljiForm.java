@@ -27,10 +27,10 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import logic.Controller;
-import ui.util.PacijentDetaljiFormMod;
-import static ui.util.PacijentDetaljiFormMod.DETALJI;
-import static ui.util.PacijentDetaljiFormMod.DODAJ;
-import static ui.util.PacijentDetaljiFormMod.PROMENI;
+import ui.util.Mod;
+import static ui.util.Mod.DETALJI;
+import static ui.util.Mod.DODAJ;
+import static ui.util.Mod.PROMENI;
 
 /**
  *
@@ -38,7 +38,7 @@ import static ui.util.PacijentDetaljiFormMod.PROMENI;
  */
 public class PacijentDetaljiForm extends javax.swing.JDialog {
 
-    private PacijentDetaljiFormMod mod;
+    private Mod mod;
     private Pacijent pacijent;
     
     private final Controller controller = Controller.getInstance();
@@ -48,7 +48,7 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
     /**
      * Creates new form PacijentDetaljiForm
      */
-    public PacijentDetaljiForm(java.awt.Dialog parent, boolean modal, PacijentDetaljiFormMod mod, Pacijent pacijent) {
+    public PacijentDetaljiForm(java.awt.Dialog parent, boolean modal, Mod mod, Pacijent pacijent) {
         super(parent, modal);
         
         this.mod = mod;
@@ -59,7 +59,7 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         setMod();
         fillCmbGrad();
         
-        if(this.mod.equals(PacijentDetaljiFormMod.DETALJI) || this.mod.equals(PacijentDetaljiFormMod.PROMENI)){
+        if(this.mod.equals(Mod.DETALJI) || this.mod.equals(Mod.PROMENI)){
             popuniPolja();
         }
         
@@ -373,23 +373,23 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         pacijent.setKontakt(kontakt);
         pacijent.setGrad(grad);
 
-        if(mod.equals(PacijentDetaljiFormMod.DODAJ)){
+        if(mod.equals(Mod.DODAJ)){
             try {
                 pacijent = controller.ubaciPacijent(pacijent);
                 JOptionPane.showMessageDialog(this, "Uspešno ubačen pacijent.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
-                mod = PacijentDetaljiFormMod.DETALJI;
+                mod = Mod.DETALJI;
                 setMod();
                 popuniPolja();
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
             }
         }
-        if(mod.equals(PacijentDetaljiFormMod.PROMENI)){
+        if(mod.equals(Mod.PROMENI)){
             pacijent.setIdPacijenta(Long.valueOf((txtId.getText() != null && !txtId.getText().isEmpty()) ? txtId.getText() : null));
             try{
                 pacijent = controller.promeniPacijent(pacijent);
                 JOptionPane.showMessageDialog(this, "Uspešno ažuriran pacijent.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
-                mod = PacijentDetaljiFormMod.DETALJI;
+                mod = Mod.DETALJI;
                 setMod();
                 popuniPolja();
             }catch(Exception ex){
@@ -400,7 +400,7 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
 
     private void lblIzmeniEmojiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblIzmeniEmojiMouseClicked
         // TODO add your handling code here:
-        mod = PacijentDetaljiFormMod.PROMENI;
+        mod = Mod.PROMENI;
         setMod();
         popuniPolja();
     }//GEN-LAST:event_lblIzmeniEmojiMouseClicked

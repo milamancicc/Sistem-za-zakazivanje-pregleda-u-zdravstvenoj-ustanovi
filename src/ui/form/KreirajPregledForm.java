@@ -27,6 +27,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import logic.Controller;
 import ui.components.StavkePregledaTableModel;
+import ui.util.Mod;
 
 /**
  *
@@ -38,6 +39,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
     private List<StavkaPregleda> stavkePregleda;
     private DateTimePicker dateTimePicker;
     private final Controller controller = Controller.getInstance();
+    private Mod mod;
     
     /**
      * Creates new form KreirajPregledForm
@@ -45,10 +47,10 @@ public class KreirajPregledForm extends javax.swing.JDialog {
     public KreirajPregledForm(java.awt.Frame parent, boolean modal, Doktor doktor) {
         super(parent, modal);
         this.doktor = doktor;
+        this.mod = mod;
         initComponents();
         organization();
         initDatumIVremePicker();
-        
         
         fillCmb();
         fillTable();
@@ -67,7 +69,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         jTable1 = new javax.swing.JTable();
         panel = new javax.swing.JPanel();
         naslovPanel = new javax.swing.JPanel();
-        txtNaslov = new javax.swing.JLabel();
+        lblNaslov = new javax.swing.JLabel();
         unesiPodatkePanel = new javax.swing.JPanel();
         lblDatumVreme = new javax.swing.JLabel();
         lblOznakaOrdinacije = new javax.swing.JLabel();
@@ -111,9 +113,9 @@ public class KreirajPregledForm extends javax.swing.JDialog {
 
         naslovPanel.setOpaque(false);
 
-        txtNaslov.setFont(new java.awt.Font("Arial Narrow", 1, 24)); // NOI18N
-        txtNaslov.setForeground(new java.awt.Color(255, 255, 255));
-        txtNaslov.setText("Kreiranje pregleda");
+        lblNaslov.setFont(new java.awt.Font("Arial Narrow", 1, 24)); // NOI18N
+        lblNaslov.setForeground(new java.awt.Color(255, 255, 255));
+        lblNaslov.setText("Kreiranje pregleda");
 
         javax.swing.GroupLayout naslovPanelLayout = new javax.swing.GroupLayout(naslovPanel);
         naslovPanel.setLayout(naslovPanelLayout);
@@ -121,14 +123,14 @@ public class KreirajPregledForm extends javax.swing.JDialog {
             naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, naslovPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(txtNaslov)
+                .addComponent(lblNaslov)
                 .addGap(104, 104, 104))
         );
         naslovPanelLayout.setVerticalGroup(
             naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(naslovPanelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(txtNaslov, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(lblNaslov, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         unesiPodatkePanel.setBackground(new java.awt.Color(255, 255, 255));
@@ -447,7 +449,6 @@ public class KreirajPregledForm extends javax.swing.JDialog {
             pregled.setDoktor(doktor);
             pregled.setDatumIVreme(datumIVreme);
             
-            pregled = controller.ubaciPregled(pregled);
             
             if(stavkePregleda != null){
                 for(StavkaPregleda sp:stavkePregleda){
@@ -529,6 +530,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
     private javax.swing.JLabel lblDatumVreme;
     private javax.swing.JLabel lblDodajUsluge;
     private javax.swing.JLabel lblNapomena;
+    private javax.swing.JLabel lblNaslov;
     private javax.swing.JLabel lblOznakaOrdinacije;
     private javax.swing.JLabel lblPacijent;
     private javax.swing.JPanel naslovPanel;
@@ -536,7 +538,6 @@ public class KreirajPregledForm extends javax.swing.JDialog {
     private javax.swing.JPanel panelDatumVreme;
     private javax.swing.JPanel tblPanel;
     private javax.swing.JTable tblStavke;
-    private javax.swing.JLabel txtNaslov;
     private javax.swing.JTextField txtOrdinacija;
     private javax.swing.JPanel unesiPodatkePanel;
     private javax.swing.JPanel uslugeKontrolePanel;
@@ -584,7 +585,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         naslovPanel.removeAll();
         naslovPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
         
-        naslovPanel.add(txtNaslov);
+        naslovPanel.add(lblNaslov);
         
         unesiPodatkePanel.removeAll();
         unesiPodatkePanel.setLayout(new GridBagLayout());
@@ -697,5 +698,5 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         return datumIVreme.withSecond(0).withNano(0);
     }
 
-
+    
 }

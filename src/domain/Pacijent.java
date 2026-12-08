@@ -5,6 +5,7 @@
 package domain;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 /**
  *
@@ -95,6 +96,7 @@ public class Pacijent {
         sb.append(" ").append(prezime);
         return sb.toString();
     }
+
     
     
     

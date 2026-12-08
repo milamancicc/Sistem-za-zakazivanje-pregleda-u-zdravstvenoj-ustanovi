@@ -241,6 +241,33 @@ public class DatabaseRepository {
         }
     }
     
+    public Pregled pretraziPregled(Pregled pregled, Doktor doktor) throws Exception{
+        try{
+            String query = "SELECT * FROM pregled INNER JOIN pacijent ON pregled.idPacijenta = pacijent.idPacijenta WHERE idPregleda = " + pregled.getIdPregleda();
+            Statement statement = connection.createStatement();
+            ResultSet rs = statement.executeQuery(query);
+            
+            while(rs.next()){
+                pregled.setIdPregleda(rs.getLong("idPregleda"));
+                pregled.setDatumIVreme(rs.getTimestamp("datumIVreme").toLocalDateTime());
+                pregled.setOznakaOrdinacije(rs.getString("oznakaOrdinacije"));
+                pregled.setBrojUsluga(rs.getInt("brojUsluga"));
+                pregled.setUkupnoTrajanje(rs.getInt("ukupnoTrajanje"));
+                pregled.setNapomena(rs.getString("napomena"));
+                pregled.setDoktor(doktor);
+                Pacijent pac = new Pacijent();
+                pac.setIdPacijenta(rs.getLong("idPacijenta"));
+                pac.setIme(rs.getString("ime"));
+                pac.setPrezime(rs.getString("prezime"));
+                pregled.setPacijent(pac);
+            }
+            return pregled;
+        }catch(Exception ex){
+            ex.printStackTrace();
+            throw new Exception("Greška prilikom pretrage traženog pregleda.");
+        }
+    }
+    
     public Pacijent ubaciPacijent(Pacijent pacijent) throws Exception{
         try{
             String query = "INSERT INTO pacijent (ime, prezime, datumRodjenja, pol, godine, kontakt, zipkod) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -350,6 +377,62 @@ public class DatabaseRepository {
             ps.execute();
         }catch(Exception ex){
             throw ex;
+        }
+    }
+    
+    public void promeniStavkaPregleda(StavkaPregleda stavkaPregleda) throws Exception{
+        try{
+            String query = "UPDATE stavkapregleda SET simptomi = ?, napomena = ?, hitnost = ? WHERE (idPregleda = ? AND rb = ?)";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, stavkaPregleda.getSimptomi());
+            ps.setString(2, stavkaPregleda.getNapomena());
+            ps.setBoolean(3, stavkaPregleda.isHitnost());
+            ps.setLong(4, stavkaPregleda.getPregled().getIdPregleda());
+            ps.setLong(5, stavkaPregleda.getRb());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom ažuriranja stavke pregleda u bazi.");
+        }
+    }
+    
+    public void obrisiStavkaPregleda(StavkaPregleda stavkaPregleda) throws Exception{
+        try{
+            String query = "DELETE FROM stavkapregleda WHERE idPregleda = ? AND rb = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setLong(1, stavkaPregleda.getPregled().getIdPregleda());
+            ps.setLong(2, stavkaPregleda.getRb());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greška pri brisanju stavke iz baze.");
+        }
+    }
+    
+    public List<StavkaPregleda> vratiListuStavkaPregleda(Pregled pregled) throws Exception{
+        try{
+            String query = "SELECT * FROM stavkapregleda INNER JOIN usluga ON stavkapregleda.idUsluge = usluga.idUsluge WHERE idPregleda = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setLong(1, pregled.getIdPregleda());
+            ResultSet rs = ps.executeQuery();
+            List<StavkaPregleda> stavke = new ArrayList<>();
+            while(rs.next()){
+                StavkaPregleda sp = new StavkaPregleda();
+                sp.setPregled(pregled);
+                sp.setRb(rs.getLong("rb"));
+                sp.setSimptomi(rs.getString("simptomi"));
+                sp.setNapomena(rs.getString("napomena"));
+                sp.setHitnost(rs.getBoolean("hitnost"));
+                Usluga usluga = new Usluga();
+                usluga.setIdUsluge(rs.getLong("usluga.idUsluge"));
+                usluga.setNapomenaZaPacijenta(rs.getString("napomenaZaPacijenta"));
+                usluga.setNaziv(rs.getString("naziv"));
+                usluga.setOpis(rs.getString("opis"));
+                usluga.setProcenjenoTrajanje(rs.getInt("procenjenoTrajanje"));
+                sp.setUsluga(usluga);
+                stavke.add(sp);
+            }
+            return stavke;
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom učitavanja stavki pregleda iz baze.");
         }
     }
     

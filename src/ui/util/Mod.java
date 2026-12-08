@@ -8,7 +8,7 @@ package ui.util;
  *
  * @author PC
  */
-public enum PacijentDetaljiFormMod {
+public enum Mod {
     DODAJ,
     PROMENI,
     DETALJI
