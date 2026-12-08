@@ -571,7 +571,7 @@ public class PregledIzmeniForm extends javax.swing.JDialog {
             stavke = new ArrayList<>();
         Usluga usluga = (Usluga) cmbUsluge.getSelectedItem();
         StavkaPregleda stavkaPregleda = new StavkaPregleda();
-        stavkaPregleda.setRb(stavke.get(stavke.size() - 1).getRb() + 1);
+        stavkaPregleda.setRb(Long.valueOf(stavke.size()) + 1);
         stavkaPregleda.setUsluga(usluga);
         stavkaPregleda.setPregled(pregled);
         try {

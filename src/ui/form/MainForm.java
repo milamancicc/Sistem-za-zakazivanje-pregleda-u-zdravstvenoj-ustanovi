@@ -98,6 +98,9 @@ public class MainForm extends javax.swing.JFrame {
         itmSviPacijenti = new javax.swing.JMenuItem();
         menuKatalog = new javax.swing.JMenu();
         itmGradovi = new javax.swing.JMenuItem();
+        menuUsluge = new javax.swing.JMenu();
+        itmUsluge = new javax.swing.JMenuItem();
+        itmDodajUslugu = new javax.swing.JMenuItem();
         menuMojNalog = new javax.swing.JMenu();
         itmOdjava = new javax.swing.JMenuItem();
 
@@ -287,7 +290,7 @@ public class MainForm extends javax.swing.JFrame {
         btnPretragaPanel.setOpaque(false);
 
         btnPretrazi.setBackground(new java.awt.Color(51, 153, 255));
-        btnPretrazi.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnPretrazi.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
         btnPretrazi.setForeground(new java.awt.Color(255, 255, 255));
         btnPretrazi.setText("Pretraži");
         btnPretrazi.addActionListener(new java.awt.event.ActionListener() {
@@ -297,7 +300,7 @@ public class MainForm extends javax.swing.JFrame {
         });
 
         btnPrikaziSve.setBackground(new java.awt.Color(51, 153, 255));
-        btnPrikaziSve.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnPrikaziSve.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
         btnPrikaziSve.setForeground(new java.awt.Color(255, 255, 255));
         btnPrikaziSve.setText("Prikaži sve");
         btnPrikaziSve.addActionListener(new java.awt.event.ActionListener() {
@@ -463,6 +466,21 @@ public class MainForm extends javax.swing.JFrame {
 
         menuBar.add(menuKatalog);
 
+        menuUsluge.setText("Usluge");
+
+        itmUsluge.setText("Sve usluge");
+        itmUsluge.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itmUslugeActionPerformed(evt);
+            }
+        });
+        menuUsluge.add(itmUsluge);
+
+        itmDodajUslugu.setText("Dodaj novu uslugu");
+        menuUsluge.add(itmDodajUslugu);
+
+        menuBar.add(menuUsluge);
+
         menuMojNalog.setText("Moj nalog");
 
         itmOdjava.setText("Odjava");
@@ -541,6 +559,11 @@ public class MainForm extends javax.swing.JFrame {
         cmbPacijent.setSelectedIndex(-1);
     }//GEN-LAST:event_btnPrikaziSveActionPerformed
 
+    private void itmUslugeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmUslugeActionPerformed
+        // TODO add your handling code here:
+        new UslugeForm(this, true).setVisible(true);
+    }//GEN-LAST:event_itmUslugeActionPerformed
+
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -551,10 +574,12 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JPanel datumPanel;
     private javax.swing.JPanel infoPanel;
     private javax.swing.JPanel innerPanel;
+    private javax.swing.JMenuItem itmDodajUslugu;
     private javax.swing.JMenuItem itmGradovi;
     private javax.swing.JMenuItem itmKreirajPregled;
     private javax.swing.JMenuItem itmOdjava;
     private javax.swing.JMenuItem itmSviPacijenti;
+    private javax.swing.JMenuItem itmUsluge;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDatum;
     private javax.swing.JLabel lblDo;
@@ -570,6 +595,7 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JMenu menuMojNalog;
     private javax.swing.JMenu menuPacijenti;
     private javax.swing.JMenu menuPregled;
+    private javax.swing.JMenu menuUsluge;
     private javax.swing.JPanel panel;
     private javax.swing.JPanel pretragaPanel;
     private javax.swing.JSpinner spinTrajanjeDo;
@@ -746,6 +772,7 @@ public class MainForm extends javax.swing.JFrame {
         menuBar.add(menuPregled);
         menuBar.add(menuPacijenti);
         menuBar.add(menuKatalog);
+        menuBar.add(menuUsluge);
         menuBar.add(Box.createHorizontalGlue());
         menuBar.add(menuMojNalog);
     }

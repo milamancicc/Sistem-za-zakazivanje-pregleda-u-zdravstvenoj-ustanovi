@@ -11,14 +11,10 @@ import domain.Pregled;
 import domain.StavkaPregleda;
 import domain.Usluga;
 import domain.filter.PacijentFilter;
-import java.io.IOException;
 import java.sql.*;
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import repository.db.ConnectionUtil;
 
 /**
@@ -197,7 +193,6 @@ public class DatabaseRepository {
             return pregledi;
             
         }catch(Exception ex){
-            ex.printStackTrace();
             throw new Exception("Greška prilikom pretraživanja pregleda po filterima.");
         }
     }
@@ -360,6 +355,45 @@ public class DatabaseRepository {
             return usluge;
         }catch(Exception ex){
             throw new Exception("Greška prilikom učitavanja liste usluga iz baze.");
+        }
+    }
+    
+    public void ubaciUsluga(Usluga usluga) throws Exception{
+        try{
+            String query = "INSERT INTO usluga (naziv, opis, procenjenoTrajanje, napomenaZaPacijenta) VALUES (?, ?, ?, ?)";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, usluga.getNaziv());
+            ps.setString(2, usluga.getOpis());
+            ps.setInt(3, usluga.getProcenjenoTrajanje());
+            ps.setString(4, usluga.getNapomenaZaPacijenta());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom ubacivajna usluge i bazu.");
+        }
+    }
+    
+    public void obrisiUsluga(Usluga usluga) throws Exception{
+        try{
+            String query = "DELETE FROM usluga WHERE idUsluge = " + usluga.getIdUsluge();
+            Statement statement = connection.createStatement();
+            statement.execute(query);
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom brisanja stavke iz baze.");
+        }
+    }
+    
+    public void promeniUsluga(Usluga usluga) throws Exception{
+        try{
+            String query = "UPDATE usluga SET naziv = ?, opis = ?, procenjenoTrajanje = ?, napomenaZaPacijenta = ? WHERE idUsluge = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, usluga.getNaziv());
+            ps.setString(2, usluga.getOpis());
+            ps.setInt(3, usluga.getProcenjenoTrajanje());
+            ps.setString(4, usluga.getNapomenaZaPacijenta());
+            ps.setLong(5, usluga.getIdUsluge());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom ažuriranja usluge u bazi.");
         }
     }
     

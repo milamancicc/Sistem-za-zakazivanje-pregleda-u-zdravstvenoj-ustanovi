@@ -235,6 +235,47 @@ public class Controller {
         }
     }
     
+    public void ubaciUsluga(Usluga usluga) throws Exception{
+        if(usluga.getNaziv() == null || usluga.getNaziv().isEmpty())
+            throw new Exception("Naziv usluge je obavezan.");
+        try{
+            databaseRepository.connect();
+            databaseRepository.ubaciUsluga(usluga);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void obrisiUsluga(Usluga usluga) throws Exception{
+        try{
+            databaseRepository.connect();
+            databaseRepository.obrisiUsluga(usluga);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void promeniUsluga(Usluga usluga) throws Exception{
+        try{
+            databaseRepository.connect();
+            databaseRepository.promeniUsluga(usluga);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
     public void ubaciStavkaPregleda(StavkaPregleda stavkaPregleda) throws Exception{
         try{
             databaseRepository.connect();

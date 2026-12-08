@@ -3,6 +3,7 @@ import domain.Grad;
 import domain.Pregled;
 import logic.Controller;
 import ui.form.DodajGradForm;
+import ui.form.DodajUsluguForm;
 import ui.form.GradForm;
 import ui.form.KreirajPregledForm;
 import ui.form.LoginForm;
@@ -11,6 +12,7 @@ import ui.form.PacijentDetaljiForm;
 import ui.form.PacijentiForm;
 import ui.form.PregledDetaljiForm;
 import ui.form.PregledIzmeniForm;
+import ui.form.UslugeForm;
 import ui.util.Mod;
 
 /*
@@ -30,8 +32,9 @@ public class App {
     public static void main(String[] args) throws Exception {
         // TODO code application logic here
 //        new LoginForm().setVisible(true);
-        new MainForm(Controller.getInstance().prijaviDoktor("mm1", "lozinka")).setVisible(true);
+//        new MainForm(Controller.getInstance().prijaviDoktor("mm1", "lozinka")).setVisible(true);
 //        new PregledIzmeniForm(null, true, (Pregled) Controller.getInstance().vratiListuPregled(Controller.getInstance().prijaviDoktor("mm1", "lozinka")).get(0)).setVisible(true);
+        new DodajUsluguForm(null, true).setVisible(true);
     }
     
 }
