@@ -12,12 +12,10 @@
     </editor-bookmarks>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/PC/Desktop/Sedmi%20semestar/Projektovanje%20softvera/Projekat/src/ui/form/PregledIzmeniForm.java</file>
-            <file>file:/C:/Users/PC/Desktop/Sedmi%20semestar/Projektovanje%20softvera/Projekat/src/repository/DatabaseRepository.java</file>
-            <file>file:/C:/Users/PC/Desktop/Sedmi%20semestar/Projektovanje%20softvera/Projekat/src/logic/Controller.java</file>
+            <file>file:/C:/Users/PC/Desktop/Sedmi%20semestar/Projektovanje%20softvera/Projekat/src/ui/form/UslugeForm.java</file>
             <file>file:/C:/Users/PC/Desktop/Sedmi%20semestar/Projektovanje%20softvera/Projekat/src/App.java</file>
-            <file>file:/C:/Users/PC/Desktop/Sedmi%20semestar/Projektovanje%20softvera/Projekat/src/ui/form/PregledDetaljiForm.java</file>
-            <file>file:/C:/Users/PC/Desktop/Sedmi%20semestar/Projektovanje%20softvera/Projekat/src/ui/form/MainForm.java</file>
+            <file>file:/C:/Users/PC/Desktop/Sedmi%20semestar/Projektovanje%20softvera/Projekat/src/ui/components/UslugeTableModel.java</file>
+            <file>file:/C:/Users/PC/Desktop/Sedmi%20semestar/Projektovanje%20softvera/Projekat/src/ui/form/DodajUsluguForm.java</file>
         </group>
     </open-files>
 </project-private>

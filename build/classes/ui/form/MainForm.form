@@ -43,6 +43,14 @@
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="itmSviPacijentiActionPerformed"/>
               </Events>
             </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="itmDodajPacijenta">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Dodaj novog pacijenta"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="itmDodajPacijentaActionPerformed"/>
+              </Events>
+            </MenuItem>
           </SubComponents>
         </Menu>
         <Menu class="javax.swing.JMenu" name="menuKatalog">
@@ -80,6 +88,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Dodaj novu uslugu"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="itmDodajUsluguActionPerformed"/>
+              </Events>
             </MenuItem>
           </SubComponents>
         </Menu>

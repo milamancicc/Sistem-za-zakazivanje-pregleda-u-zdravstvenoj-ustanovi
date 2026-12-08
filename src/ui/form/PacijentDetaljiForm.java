@@ -12,6 +12,7 @@ import domain.Pol;
 import java.awt.BorderLayout;
 import java.awt.Cursor;
 import java.awt.FlowLayout;
+import java.awt.Frame;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -52,16 +53,42 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         super(parent, modal);
         
         this.mod = mod;
-        this.pacijent = pacijent;
+        
         
         initComponents();
         organization();
-        setMod();
         fillCmbGrad();
         
         if(this.mod.equals(Mod.DETALJI) || this.mod.equals(Mod.PROMENI)){
+            try {
+                this.pacijent = controller.pretraziPacijent(pacijent);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+            }
             popuniPolja();
         }
+        setMod();
+        
+    }
+    
+    public PacijentDetaljiForm(java.awt.Frame parent, boolean modal, Mod mod, Pacijent pacijent) {
+        super(parent, modal);
+        
+        this.mod = mod;
+        
+        initComponents();
+        organization();
+        fillCmbGrad();
+        
+        if(this.mod.equals(Mod.DETALJI) || this.mod.equals(Mod.PROMENI)){
+            try {
+                this.pacijent = controller.pretraziPacijent(pacijent);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+            }
+            popuniPolja();
+        }
+        setMod();
         
     }
 
@@ -382,12 +409,13 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
                 popuniPolja();
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+                return;
             }
         }
         if(mod.equals(Mod.PROMENI)){
             pacijent.setIdPacijenta(Long.valueOf((txtId.getText() != null && !txtId.getText().isEmpty()) ? txtId.getText() : null));
             try{
-                pacijent = controller.promeniPacijent(pacijent);
+                controller.promeniPacijent(pacijent);
                 JOptionPane.showMessageDialog(this, "Uspešno ažuriran pacijent.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
                 mod = Mod.DETALJI;
                 setMod();
@@ -594,12 +622,6 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         }
     }
 
-    @Override
-    public void dispose() {
-        ((PacijentiForm)getParent()).fillTable();
-        super.dispose();
-    }
-    
     
     
 }

@@ -180,7 +180,7 @@ public class Controller {
         }
     }
     
-    public Pacijent promeniPacijent(Pacijent pacijent) throws Exception{
+    public void promeniPacijent(Pacijent pacijent) throws Exception{
         if(pacijent == null)
             throw new Exception("Podaci o pacijentu nisu prosleđeni.");
         if(pacijent.getIdPacijenta() == null)
@@ -208,9 +208,23 @@ public class Controller {
             databaseRepository.connect();
             databaseRepository.promeniPacijent(pacijent);
             databaseRepository.commit();
-            return pacijent;
         }catch(Exception ex){
             databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public Pacijent pretraziPacijent(Pacijent pacijent) throws Exception{
+        if(pacijent == null)
+            throw new Exception("Pacijent je null");
+        if(pacijent.getIdPacijenta() == null)
+            throw new Exception("Nije prosleđen ID pacijenta");
+        try{
+            databaseRepository.connect();
+            return databaseRepository.pretraziPacijent(pacijent);
+        }catch(Exception ex){
             throw ex;
         }finally{
             databaseRepository.disconnect();
@@ -338,10 +352,10 @@ public class Controller {
         }
     }
     
-    public List<Grad> pretraziGrad(String kriterijum) throws Exception{
+    public List<Grad> vratiListuGrad(String kriterijum) throws Exception{
         try{
             databaseRepository.connect();
-            List<Grad> gradovi = databaseRepository.pretraziGrad(kriterijum);
+            List<Grad> gradovi = databaseRepository.vratiListuGrad(kriterijum);
             return gradovi;
         }catch(Exception ex){
             throw ex;

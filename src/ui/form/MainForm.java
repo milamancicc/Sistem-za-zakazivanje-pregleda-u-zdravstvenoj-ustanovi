@@ -96,6 +96,7 @@ public class MainForm extends javax.swing.JFrame {
         itmKreirajPregled = new javax.swing.JMenuItem();
         menuPacijenti = new javax.swing.JMenu();
         itmSviPacijenti = new javax.swing.JMenuItem();
+        itmDodajPacijenta = new javax.swing.JMenuItem();
         menuKatalog = new javax.swing.JMenu();
         itmGradovi = new javax.swing.JMenuItem();
         menuUsluge = new javax.swing.JMenu();
@@ -451,6 +452,14 @@ public class MainForm extends javax.swing.JFrame {
         });
         menuPacijenti.add(itmSviPacijenti);
 
+        itmDodajPacijenta.setText("Dodaj novog pacijenta");
+        itmDodajPacijenta.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itmDodajPacijentaActionPerformed(evt);
+            }
+        });
+        menuPacijenti.add(itmDodajPacijenta);
+
         menuBar.add(menuPacijenti);
 
         menuKatalog.setText(" Katalog");
@@ -477,6 +486,11 @@ public class MainForm extends javax.swing.JFrame {
         menuUsluge.add(itmUsluge);
 
         itmDodajUslugu.setText("Dodaj novu uslugu");
+        itmDodajUslugu.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itmDodajUsluguActionPerformed(evt);
+            }
+        });
         menuUsluge.add(itmDodajUslugu);
 
         menuBar.add(menuUsluge);
@@ -564,6 +578,16 @@ public class MainForm extends javax.swing.JFrame {
         new UslugeForm(this, true).setVisible(true);
     }//GEN-LAST:event_itmUslugeActionPerformed
 
+    private void itmDodajUsluguActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmDodajUsluguActionPerformed
+        // TODO add your handling code here:
+        new DodajUsluguForm(this, true).setVisible(true);
+    }//GEN-LAST:event_itmDodajUsluguActionPerformed
+
+    private void itmDodajPacijentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmDodajPacijentaActionPerformed
+        // TODO add your handling code here:
+        new PacijentDetaljiForm(this, true, Mod.DODAJ, null).setVisible(true);
+    }//GEN-LAST:event_itmDodajPacijentaActionPerformed
+
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -574,6 +598,7 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JPanel datumPanel;
     private javax.swing.JPanel infoPanel;
     private javax.swing.JPanel innerPanel;
+    private javax.swing.JMenuItem itmDodajPacijenta;
     private javax.swing.JMenuItem itmDodajUslugu;
     private javax.swing.JMenuItem itmGradovi;
     private javax.swing.JMenuItem itmKreirajPregled;

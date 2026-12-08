@@ -61,6 +61,7 @@ public class UslugeForm extends javax.swing.JDialog {
         btnPanel = new javax.swing.JPanel();
         btnObrisi = new javax.swing.JButton();
         btnAzuriraj = new javax.swing.JButton();
+        btnDodaj = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -110,7 +111,7 @@ public class UslugeForm extends javax.swing.JDialog {
             .addGroup(naslovPanelLayout.createSequentialGroup()
                 .addGap(118, 118, 118)
                 .addComponent(lblNaslov)
-                .addContainerGap(75, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         naslovPanelLayout.setVerticalGroup(
             naslovPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -142,25 +143,38 @@ public class UslugeForm extends javax.swing.JDialog {
             }
         });
 
+        btnDodaj.setBackground(new java.awt.Color(51, 153, 255));
+        btnDodaj.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
+        btnDodaj.setForeground(new java.awt.Color(255, 255, 255));
+        btnDodaj.setText("Dodaj novu");
+        btnDodaj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDodajActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout btnPanelLayout = new javax.swing.GroupLayout(btnPanel);
         btnPanel.setLayout(btnPanelLayout);
         btnPanelLayout.setHorizontalGroup(
             btnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(btnPanelLayout.createSequentialGroup()
-                .addGap(26, 26, 26)
+                .addGap(92, 92, 92)
                 .addComponent(btnObrisi)
                 .addGap(26, 26, 26)
                 .addComponent(btnAzuriraj)
+                .addGap(26, 26, 26)
+                .addComponent(btnDodaj)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         btnPanelLayout.setVerticalGroup(
             btnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(btnPanelLayout.createSequentialGroup()
-                .addGap(33, 33, 33)
+                .addContainerGap()
                 .addGroup(btnPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnObrisi)
-                    .addComponent(btnAzuriraj))
-                .addContainerGap(133, Short.MAX_VALUE))
+                    .addComponent(btnAzuriraj)
+                    .addComponent(btnDodaj))
+                .addContainerGap(11, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout innerPanelLayout = new javax.swing.GroupLayout(innerPanel);
@@ -184,7 +198,7 @@ public class UslugeForm extends javax.swing.JDialog {
                 .addComponent(tblPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(85, Short.MAX_VALUE))
+                .addContainerGap(9, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
@@ -192,12 +206,16 @@ public class UslugeForm extends javax.swing.JDialog {
         panelLayout.setHorizontalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelLayout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(innerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         panelLayout.setVerticalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(innerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(panelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(innerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -216,7 +234,14 @@ public class UslugeForm extends javax.swing.JDialog {
 
     private void btnObrisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObrisiActionPerformed
         // TODO add your handling code here:
-        Usluga usluga = (Usluga) ((UslugeTableModel)tblUsluge.getModel()).getRow(tblUsluge.getSelectedRow());
+        Usluga usluga = null;
+        try{
+            usluga = (Usluga) ((UslugeTableModel)tblUsluge.getModel()).getRow(tblUsluge.getSelectedRow());
+
+        }catch(IndexOutOfBoundsException ex){
+            JOptionPane.showMessageDialog(this, "Niste odabrali uslugu za brisanje.", "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         try {
             controller.obrisiUsluga(usluga);
             usluge = controller.vratiListuSviUsluga();
@@ -246,9 +271,21 @@ public class UslugeForm extends javax.swing.JDialog {
         JOptionPane.showMessageDialog(this, "Uspešno ažurirane usluge", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btnAzurirajActionPerformed
 
+    private void btnDodajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodajActionPerformed
+        // TODO add your handling code here:
+        new DodajUsluguForm(this, true).setVisible(true);
+        try {
+            usluge = controller.vratiListuSviUsluga();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+        }
+        fillTable();
+    }//GEN-LAST:event_btnDodajActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAzuriraj;
+    private javax.swing.JButton btnDodaj;
     private javax.swing.JButton btnObrisi;
     private javax.swing.JPanel btnPanel;
     private javax.swing.JPanel innerPanel;
@@ -283,6 +320,7 @@ public class UslugeForm extends javax.swing.JDialog {
         
         btnPanel.removeAll();
         btnPanel.setLayout(new FlowLayout(FlowLayout.RIGHT, 10, 6));
+        btnPanel.add(btnDodaj);
         btnPanel.add(btnAzuriraj);
         btnPanel.add(btnObrisi);
         

@@ -12,15 +12,12 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import logic.Controller;
 import ui.components.GradoviTableModel;
 
 import java.sql.SQLIntegrityConstraintViolationException;
 import javax.swing.ListSelectionModel;
-import javax.swing.ScrollPaneLayout;
 
 
 /**
@@ -276,7 +273,7 @@ public class GradForm extends javax.swing.JDialog {
         try {
             // TODO add your handling code here:
             String upit = txtPretraga.getText().trim().toLowerCase();
-            gradovi = controller.pretraziGrad(upit);
+            gradovi = controller.vratiListuGrad(upit);
             tblGradovi.setModel(new GradoviTableModel(gradovi));
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);

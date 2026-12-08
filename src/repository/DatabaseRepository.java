@@ -258,7 +258,6 @@ public class DatabaseRepository {
             }
             return pregled;
         }catch(Exception ex){
-            ex.printStackTrace();
             throw new Exception("Greška prilikom pretrage traženog pregleda.");
         }
     }
@@ -285,7 +284,7 @@ public class DatabaseRepository {
         }
     }
     
-    public Pacijent promeniPacijent(Pacijent pacijent) throws Exception{
+    public void promeniPacijent(Pacijent pacijent) throws Exception{
         try{
             String query = "UPDATE pacijent SET ime = ?, prezime = ?, datumRodjenja = ?, pol = ?, godine = ?, kontakt = ?, zipkod = ? WHERE idPacijenta = ?";
             PreparedStatement ps = connection.prepareStatement(query);
@@ -299,9 +298,33 @@ public class DatabaseRepository {
             ps.setLong(8, pacijent.getIdPacijenta());
             
             ps.execute();
-            return pacijent;
         }catch(Exception ex){
             throw new Exception("Greška prilikom ažuriranja podataka pacijenta u bazi.");
+        }
+    }
+    
+    public Pacijent pretraziPacijent(Pacijent pacijent) throws Exception{
+        try{
+            String query = "SELECT * from pacijent p INNER JOIN grad ON p.zipkod = grad.zipkod WHERE idPacijenta = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setLong(1, pacijent.getIdPacijenta());
+            ResultSet rs = ps.executeQuery();
+            if(rs.next()){
+                pacijent.setIdPacijenta(rs.getLong("idPacijenta"));
+                pacijent.setIme(rs.getString("ime"));
+                pacijent.setPrezime(rs.getString("prezime"));
+                pacijent.setDatumRodjenja(rs.getDate("datumRodjenja").toLocalDate());
+                pacijent.setGodine(rs.getInt("godine"));
+                pacijent.setKontakt(rs.getString("kontakt"));
+                pacijent.setPol(Pol.valueOf(rs.getString("pol")));
+                Grad grad = new Grad();
+                grad.setZipkod(rs.getLong("p.zipkod"));
+                grad.setNaziv(rs.getString("grad.naziv"));
+                pacijent.setGrad(grad);
+            }
+            return pacijent;
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom pretraživanja pacijenta iz baze.");
         }
     }
     
@@ -488,7 +511,7 @@ public class DatabaseRepository {
         }
     }
    
-    public List<Grad> pretraziGrad(String kriterijum) throws Exception{
+    public List<Grad> vratiListuGrad(String kriterijum) throws Exception{
         try{
             String query = "SELECT * FROM grad WHERE LOWER(naziv) LIKE ? OR LOWER(zipkod) LIKE ?";
             PreparedStatement ps = connection.prepareStatement(query);

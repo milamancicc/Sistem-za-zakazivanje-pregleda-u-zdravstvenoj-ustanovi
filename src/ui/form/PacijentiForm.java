@@ -458,11 +458,13 @@ public class PacijentiForm extends javax.swing.JDialog {
             return;
         }            
         new PacijentDetaljiForm(this, true, Mod.DETALJI, pacijent).setVisible(true);
+        fillTable();
     }//GEN-LAST:event_btnDetaljiActionPerformed
 
     private void btnDodajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodajActionPerformed
         // TODO add your handling code here:
         new PacijentDetaljiForm(this, true, Mod.DODAJ, null).setVisible(true);
+        fillTable();
     }//GEN-LAST:event_btnDodajActionPerformed
 
     private void btnIzmeniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIzmeniActionPerformed
@@ -475,6 +477,7 @@ public class PacijentiForm extends javax.swing.JDialog {
             return;
         }   
         new PacijentDetaljiForm(this, true, Mod.PROMENI, pacijent).setVisible(true);
+        fillTable();
     }//GEN-LAST:event_btnIzmeniActionPerformed
 
 

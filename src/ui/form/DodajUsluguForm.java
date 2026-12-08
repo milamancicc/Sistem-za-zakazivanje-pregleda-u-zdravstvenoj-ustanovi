@@ -32,6 +32,12 @@ public class DodajUsluguForm extends javax.swing.JDialog {
         
         organization();
     }
+    public DodajUsluguForm(java.awt.Dialog parent, boolean modal) {
+        super(parent, modal);
+        initComponents();
+        
+        organization();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -295,7 +301,8 @@ public class DodajUsluguForm extends javax.swing.JDialog {
         
         JOptionPane.showMessageDialog(this, "Uspešno ubačena usluga", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
         dispose();
-        new UslugeForm((Frame) getParent(), true).setVisible(true);
+        if(getParent() instanceof MainForm)
+            new UslugeForm((Frame) getParent(), true).setVisible(true);
     }//GEN-LAST:event_btnDodajActionPerformed
 
     private void btnObrisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObrisiActionPerformed

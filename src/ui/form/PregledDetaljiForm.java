@@ -51,8 +51,12 @@ public class PregledDetaljiForm extends javax.swing.JDialog {
     public PregledDetaljiForm(java.awt.Frame parent, boolean modal, Pregled pregled, Doktor doktor) {
         super(parent, modal);
         initComponents();
-        this.pregled = pregled;
         this.doktor = doktor;
+        try {
+            this.pregled = controller.pretraziPregled(pregled, doktor);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+        }
         popuniDatumIVreme();
         organization();
         
