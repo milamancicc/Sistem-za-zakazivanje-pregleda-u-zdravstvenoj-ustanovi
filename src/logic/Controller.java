@@ -8,6 +8,7 @@ import domain.Doktor;
 import domain.Grad;
 import domain.Pacijent;
 import domain.Pregled;
+import domain.Specijalizacija;
 import domain.StavkaPregleda;
 import domain.Usluga;
 import domain.filter.PacijentFilter;
@@ -447,6 +448,28 @@ public class Controller {
             databaseRepository.commit();
         }catch(Exception ex){
             databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public List<Specijalizacija> vratiListuSviSpecijalizacija() throws Exception{
+        try{
+            databaseRepository.connect();
+            return databaseRepository.vratiListuSviSpecijalizacija();
+        }catch(Exception ex){
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public List<Specijalizacija> vratiListuSpecijalizacija(String kriterijum) throws Exception{
+        try{
+            databaseRepository.connect();
+            return databaseRepository.vratiListuSpecijalizacija(kriterijum);
+        }catch(Exception ex){
             throw ex;
         }finally{
             databaseRepository.disconnect();

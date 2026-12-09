@@ -8,6 +8,7 @@ import domain.Grad;
 import domain.Pacijent;
 import domain.Pol;
 import domain.Pregled;
+import domain.Specijalizacija;
 import domain.StavkaPregleda;
 import domain.Usluga;
 import domain.filter.PacijentFilter;
@@ -632,6 +633,51 @@ public class DatabaseRepository {
             ps.execute();
         }catch(Exception ex){
             throw new Exception("Greška prilikom brisanja pacijenta iz baze.");
+        }
+    }
+    
+    public List<Specijalizacija> vratiListuSviSpecijalizacija() throws Exception{
+        try{
+            String query = "SELECT * FROM specijalizacija";
+            Statement statement = connection.createStatement();
+            ResultSet rs = statement.executeQuery(query);
+            List<Specijalizacija> specijalizacije = new ArrayList<>();
+            while(rs.next()){
+                Specijalizacija s = new Specijalizacija();
+                s.setIdSpecijalizacije(rs.getLong("idSpecijalizacije"));
+                s.setNaziv(rs.getString("naziv"));
+                s.setOpis(rs.getString("opis"));
+                specijalizacije.add(s);
+            }
+            return specijalizacije;
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom učitavanja liste specijalizacija iz baze.");
+        }
+    }
+    
+    public List<Specijalizacija> vratiListuSpecijalizacija(String kriterijum) throws Exception{
+        String pattern = kriterijum + "%";
+        try{
+            String query = "SELECT * FROM specijalizacija WHERE "
+                    + "? IS NULL OR "
+                    + "CAST(idSpecijalizacije AS CHAR) LIKE ? OR "
+                    + "LOWER(naziv) LIKE ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, pattern);
+            ps.setString(2, pattern);
+            ps.setString(3, pattern);
+            ResultSet rs = ps.executeQuery();
+            List<Specijalizacija> specijalizacije = new ArrayList<>();
+            while(rs.next()){
+                Specijalizacija s = new Specijalizacija();
+                s.setIdSpecijalizacije(rs.getLong("idSpecijalizacije"));
+                s.setNaziv(rs.getString("naziv"));
+                s.setOpis(rs.getString("opis"));
+                specijalizacije.add(s);
+            }
+            return specijalizacije;
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom učitavanja filtrirane liste specijalizacija iz baze.");
         }
     }
 }
