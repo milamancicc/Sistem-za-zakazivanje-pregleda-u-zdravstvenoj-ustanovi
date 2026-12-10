@@ -264,7 +264,7 @@ public class DodajGradForm extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void organization() {
-        setLocationRelativeTo(getParent());
+        setTitle("Dodaj grad");
         
         panel.removeAll();
         panel.setLayout(new BorderLayout());
@@ -319,5 +319,6 @@ public class DodajGradForm extends javax.swing.JDialog {
         
         setContentPane(panel);
         pack();
+        setLocationRelativeTo(getParent());
     }
 }

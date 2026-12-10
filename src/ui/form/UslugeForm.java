@@ -299,7 +299,6 @@ public class UslugeForm extends javax.swing.JDialog {
 
     private void organization() {
         setTitle("Lista usluga");
-        setLocationRelativeTo(getParent());
         
         panel.removeAll();
         panel.setLayout(new BorderLayout());
@@ -332,6 +331,7 @@ public class UslugeForm extends javax.swing.JDialog {
         
         setContentPane(panel);
         pack();
+        setLocationRelativeTo(getParent());
     }
 
     private void fillTable() {

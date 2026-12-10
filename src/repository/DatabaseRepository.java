@@ -8,6 +8,7 @@ import domain.Grad;
 import domain.Pacijent;
 import domain.Pol;
 import domain.Pregled;
+import domain.SpecijalistickiPodaci;
 import domain.Specijalizacija;
 import domain.StavkaPregleda;
 import domain.Usluga;
@@ -82,6 +83,45 @@ public class DatabaseRepository {
             return null;
         }catch(Exception ex){
             throw new Exception("Greška prilikom čitanja podataka iz baze.");
+        }
+    }
+    
+    public void promeniDoktor(Doktor doktor) throws Exception{
+        try{
+            String query = "UPDATE doktor SET ime = ?, prezime = ?, zvanje = ?, kontakt = ?, email = ?, korisnickoIme = ? WHERE idDoktora = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, doktor.getIme());
+            ps.setString(2, doktor.getPrezime());
+            ps.setString(3, doktor.getZvanje());
+            ps.setString(4, doktor.getKontakt());
+            ps.setString(5, doktor.getEmail());
+            ps.setString(6, doktor.getKorisnickoIme());
+            ps.setLong(7, doktor.getIdDoktora());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom pokušaja promene doktora u bazi.");
+        }
+                    
+    }
+    
+    public Doktor pretraziDoktor(Doktor doktor) throws Exception{
+        try{
+            String query = "SELECT * FROM doktor WHERE idDoktora = " + doktor.getIdDoktora();
+            Statement statement = connection.createStatement();
+            ResultSet rs = statement.executeQuery(query);
+            Doktor dok = new Doktor();
+            if(rs.next()){
+                dok.setIdDoktora(rs.getLong("idDoktora"));
+                dok.setEmail(rs.getString("email"));
+                dok.setIme(rs.getString("ime"));
+                dok.setKontakt(rs.getString("kontakt"));
+                dok.setKorisnickoIme(rs.getString("korisnickoIme"));
+                dok.setPrezime(rs.getString("prezime"));
+                dok.setZvanje(rs.getString("zvanje"));
+            }
+            return dok;
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom pretraživanja doktora u bazi.");
         }
     }
     
@@ -678,6 +718,103 @@ public class DatabaseRepository {
             return specijalizacije;
         }catch(Exception ex){
             throw new Exception("Greška prilikom učitavanja filtrirane liste specijalizacija iz baze.");
+        }
+    }
+    
+    public void ubaciSpecijalizacija(Specijalizacija specijalizacija) throws Exception{
+        try{
+            String query = "INSERT INTO specijalizacija (naziv, opis) VALUES (?, ?)";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, specijalizacija.getNaziv());
+            ps.setString(2, specijalizacija.getOpis());
+            ps.execute();
+        }catch(Exception ex){
+            ex.printStackTrace();
+            throw new Exception("Greška prilikom ubacivanja specijalizacije u bazu.");
+        }
+    }
+    
+    public void obrisiSpecijalizacija(Specijalizacija specijalizacija) throws Exception{
+        try{
+            String query = "DELETE FROM specijalizacija WHERE idSpecijalizacije = " + specijalizacija.getIdSpecijalizacije();
+            Statement statement = connection.createStatement();
+            statement.execute(query);
+        }catch(Exception ex){
+            throw new Exception("Greška prilkom brisanja specijalizacije iz baze.");
+        }
+    }
+    
+    public void promeniSpecijalizacija(Specijalizacija specijalizacija) throws Exception{
+        try{
+            String query = "UPDATE specijalizacija SET naziv = ?, opis = ? WHERE idSpecijalizacije = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, specijalizacija.getNaziv());
+            ps.setString(2, specijalizacija.getOpis());
+            ps.setLong(3, specijalizacija.getIdSpecijalizacije());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom promene specijalizacije u bazi.");
+        }
+    }
+    
+    public List<SpecijalistickiPodaci> vratiListuSpecijlistickiPodaci(Doktor doktor) throws Exception{
+        try{
+            String query = "SELECT * FROM specijalistickipodaci sp INNER JOIN specijalizacija s ON sp.idSpecijalizacije = s.idSpecijalizacije WHERE idDoktora = " + doktor.getIdDoktora();
+            Statement statement = connection.createStatement();
+            ResultSet rs = statement.executeQuery(query);
+            List<SpecijalistickiPodaci> podaci = new ArrayList<>();
+            while(rs.next()){
+                SpecijalistickiPodaci sp = new SpecijalistickiPodaci();
+                sp.setDoktor(doktor);
+                sp.setGodinaPostizanja(rs.getInt("godinaPostizanja"));
+                Specijalizacija specijalizacija = new Specijalizacija();
+                specijalizacija.setIdSpecijalizacije(rs.getLong("s.idSpecijalizacije"));
+                specijalizacija.setNaziv(rs.getString("s.naziv"));
+                specijalizacija.setOpis(rs.getString("s.opis"));
+                sp.setSpecijalizacija(specijalizacija);
+                podaci.add(sp);
+            }
+            return podaci;
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom učitavanja specijalističkih podataka konkretnog doktora iz baze.");
+        }
+    }
+    
+    public void ubaciSpecijalistickiPodaci(SpecijalistickiPodaci specijalistickiPodaci) throws Exception{
+        try{
+            String query = "INSERT INTO specijalistickipodaci (idDoktora, idSpecijalizacije, godinaPostizanja) VALUES (?, ?, ?)";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setLong(1, specijalistickiPodaci.getDoktor().getIdDoktora());
+            ps.setLong(2, specijalistickiPodaci.getSpecijalizacija().getIdSpecijalizacije());
+            ps.setInt(3, specijalistickiPodaci.getGodinaPostizanja());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greša prilikom ubacivanja specijalističkog podatka u bazu.");
+        }
+    }
+    
+    public void obrisiSpecijalistickiPodaci(SpecijalistickiPodaci specijalistickiPodaci) throws Exception{
+        try{
+            String query = "DELETE FROM specijalistickipodaci WHERE idDoktora = ? AND idSpecijalizacije = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setLong(1, specijalistickiPodaci.getDoktor().getIdDoktora());
+            ps.setLong(2, specijalistickiPodaci.getSpecijalizacija().getIdSpecijalizacije());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom brisanja specijalističkih podataka.");
+        }
+    }
+    
+    public void promeniSPecijalistickiPodaci(SpecijalistickiPodaci specijalistickiPodaci) throws Exception{
+        try{
+            String query = "UPDATE specijalistickipodaci SET godinaPostizanja = ? WHERE idDoktora = ? AND idSpecijalizacije = ?";
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setInt(1, specijalistickiPodaci.getGodinaPostizanja());
+            ps.setLong(2, specijalistickiPodaci.getDoktor().getIdDoktora());
+            ps.setLong(3, specijalistickiPodaci.getSpecijalizacija().getIdSpecijalizacije());
+            ps.execute();
+        }catch(Exception ex){
+            throw new Exception("Greška prilikom promene specijalističkog podatka.");
         }
     }
 }

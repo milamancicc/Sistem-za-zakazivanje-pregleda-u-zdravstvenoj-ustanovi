@@ -336,7 +336,6 @@ public class DodajUsluguForm extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void organization() {
-        setLocationRelativeTo(getParent());
         setTitle("Dodaj uslugu");
         
         panel.removeAll();
@@ -409,5 +408,6 @@ public class DodajUsluguForm extends javax.swing.JDialog {
         setContentPane(panel);
         
         pack();
+        setLocationRelativeTo(getParent());
     }
 }

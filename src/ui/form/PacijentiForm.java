@@ -521,7 +521,6 @@ public class PacijentiForm extends javax.swing.JDialog {
     
     private void organization() {
         setTitle("Svi pacijenti");
-        setLocationRelativeTo(getParent());
         
         panel.removeAll();
         panel.setLayout(new BorderLayout(0, 10));
@@ -580,6 +579,7 @@ public class PacijentiForm extends javax.swing.JDialog {
         panel.add(innerPanel, BorderLayout.CENTER);
         
         setContentPane(panel);
+        setLocationRelativeTo(getParent());
     }
 
 }

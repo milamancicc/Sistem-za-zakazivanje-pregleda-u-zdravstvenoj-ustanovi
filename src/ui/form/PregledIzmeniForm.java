@@ -553,6 +553,7 @@ public class PregledIzmeniForm extends javax.swing.JDialog {
             pregled = controller.promeniPregled(pregled, stavke);
         }catch(IndexOutOfBoundsException ex){
             JOptionPane.showMessageDialog(null, "Niste izabrali uslugu za brisanje", "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
         }
         catch(Exception ex){
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
@@ -608,6 +609,7 @@ public class PregledIzmeniForm extends javax.swing.JDialog {
             popuniPolja();
         }catch(Exception ex){
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
+            return;
         }
         JOptionPane.showMessageDialog(this, "Uspešno ažuriran pregled.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btnAzurirajActionPerformed
@@ -624,6 +626,7 @@ public class PregledIzmeniForm extends javax.swing.JDialog {
             pregled = controller.promeniPregled(pregled, stavke);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
         }
         JOptionPane.showMessageDialog(this, "Uspešno ažurirane stavke.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
         fillTable();
@@ -731,7 +734,6 @@ public class PregledIzmeniForm extends javax.swing.JDialog {
 
     private void organization() {
         setTitle("Detalji pregleda");
-        setLocationRelativeTo(getParent());
         setSize(new Dimension(600, 800));
         
         panel.removeAll();
@@ -817,6 +819,7 @@ public class PregledIzmeniForm extends javax.swing.JDialog {
         panel.add(innerPanel, BorderLayout.CENTER);
         
         setContentPane(panel);
+        setLocationRelativeTo(getParent());
     }
     
     private void dodajRed(JPanel target, GridBagConstraints gbc, int row,

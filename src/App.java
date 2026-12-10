@@ -1,5 +1,6 @@
 
 import logic.Controller;
+import ui.form.DoktorForm;
 import ui.form.MainForm;
 import ui.form.SpecijalizacijeForm;
 import ui.form.UslugeForm;
@@ -22,6 +23,7 @@ public class App {
         // TODO code application logic here
 //        new LoginForm().setVisible(true);
         new MainForm(Controller.getInstance().prijaviDoktor("mm1", "lozinka")).setVisible(true);
+//new DoktorForm(null, true, Controller.getInstance().prijaviDoktor("mm1", "lozinka")).setVisible(true);
     }
     
 }

@@ -65,6 +65,17 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
         frmPanel = new javax.swing.JPanel();
         lblPretraga = new javax.swing.JLabel();
         txtPretrazi = new javax.swing.JTextField();
+        obrisiPanel = new javax.swing.JPanel();
+        btnObrisi = new javax.swing.JButton();
+        dodajPanel = new javax.swing.JPanel();
+        dodajPoljaPanel = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        fldOpis = new javax.swing.JTextArea();
+        lblNaziv = new javax.swing.JLabel();
+        lblOpis = new javax.swing.JLabel();
+        txtNaziv = new javax.swing.JTextField();
+        btnDodajPanel = new javax.swing.JPanel();
+        btnDodaj = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -210,6 +221,37 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
                 .addContainerGap(47, Short.MAX_VALUE))
         );
 
+        obrisiPanel.setOpaque(false);
+
+        btnObrisi.setBackground(new java.awt.Color(51, 153, 255));
+        btnObrisi.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
+        btnObrisi.setForeground(new java.awt.Color(255, 255, 255));
+        btnObrisi.setText("Obriši");
+        btnObrisi.setMaximumSize(new java.awt.Dimension(120, 50));
+        btnObrisi.setPreferredSize(new java.awt.Dimension(120, 50));
+        btnObrisi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnObrisiActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout obrisiPanelLayout = new javax.swing.GroupLayout(obrisiPanel);
+        obrisiPanel.setLayout(obrisiPanelLayout);
+        obrisiPanelLayout.setHorizontalGroup(
+            obrisiPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, obrisiPanelLayout.createSequentialGroup()
+                .addContainerGap(230, Short.MAX_VALUE)
+                .addComponent(btnObrisi, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        obrisiPanelLayout.setVerticalGroup(
+            obrisiPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, obrisiPanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnObrisi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
         javax.swing.GroupLayout tblPanelLayout = new javax.swing.GroupLayout(tblPanel);
         tblPanel.setLayout(tblPanelLayout);
         tblPanelLayout.setHorizontalGroup(
@@ -218,7 +260,10 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
                 .addContainerGap()
                 .addGroup(tblPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jScrollPane1)
-                    .addComponent(pretraziPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(pretraziPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, tblPanelLayout.createSequentialGroup()
+                        .addComponent(obrisiPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(21, 21, 21)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         tblPanelLayout.setVerticalGroup(
@@ -226,9 +271,118 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, tblPanelLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(pretraziPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 329, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(obrisiPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        dodajPanel.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12), javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204))));
+        dodajPanel.setMinimumSize(new java.awt.Dimension(50, 50));
+        dodajPanel.setOpaque(false);
+
+        dodajPoljaPanel.setOpaque(false);
+
+        jScrollPane2.setMaximumSize(new java.awt.Dimension(210, 50));
+        jScrollPane2.setPreferredSize(new java.awt.Dimension(210, 50));
+
+        fldOpis.setColumns(20);
+        fldOpis.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        fldOpis.setRows(3);
+        fldOpis.setMaximumSize(new java.awt.Dimension(202, 30));
+        jScrollPane2.setViewportView(fldOpis);
+
+        lblNaziv.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        lblNaziv.setText("Naziv:");
+
+        lblOpis.setFont(new java.awt.Font("Arial Narrow", 1, 14)); // NOI18N
+        lblOpis.setText("Opis:");
+
+        txtNaziv.setFont(new java.awt.Font("Arial Narrow", 0, 14)); // NOI18N
+        txtNaziv.setMinimumSize(new java.awt.Dimension(100, 23));
+        txtNaziv.setPreferredSize(new java.awt.Dimension(100, 23));
+
+        javax.swing.GroupLayout dodajPoljaPanelLayout = new javax.swing.GroupLayout(dodajPoljaPanel);
+        dodajPoljaPanel.setLayout(dodajPoljaPanelLayout);
+        dodajPoljaPanelLayout.setHorizontalGroup(
+            dodajPoljaPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dodajPoljaPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblNaziv)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtNaziv, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblOpis)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
+        );
+        dodajPoljaPanelLayout.setVerticalGroup(
+            dodajPoljaPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dodajPoljaPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(dodajPoljaPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(dodajPoljaPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(txtNaziv, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblNaziv)
+                        .addComponent(lblOpis)))
+                .addContainerGap())
+        );
+
+        btnDodajPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        btnDodajPanel.setOpaque(false);
+
+        btnDodaj.setBackground(new java.awt.Color(51, 153, 255));
+        btnDodaj.setFont(new java.awt.Font("Arial Narrow", 1, 18)); // NOI18N
+        btnDodaj.setForeground(new java.awt.Color(255, 255, 255));
+        btnDodaj.setText("Dodaj novu");
+        btnDodaj.setMaximumSize(new java.awt.Dimension(120, 50));
+        btnDodaj.setPreferredSize(new java.awt.Dimension(120, 50));
+        btnDodaj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDodajActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout btnDodajPanelLayout = new javax.swing.GroupLayout(btnDodajPanel);
+        btnDodajPanel.setLayout(btnDodajPanelLayout);
+        btnDodajPanelLayout.setHorizontalGroup(
+            btnDodajPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnDodajPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnDodaj, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        btnDodajPanelLayout.setVerticalGroup(
+            btnDodajPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btnDodajPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnDodaj, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout dodajPanelLayout = new javax.swing.GroupLayout(dodajPanel);
+        dodajPanel.setLayout(dodajPanelLayout);
+        dodajPanelLayout.setHorizontalGroup(
+            dodajPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dodajPanelLayout.createSequentialGroup()
+                .addContainerGap(245, Short.MAX_VALUE)
+                .addComponent(dodajPoljaPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnDodajPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+        dodajPanelLayout.setVerticalGroup(
+            dodajPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dodajPanelLayout.createSequentialGroup()
+                .addGap(43, 43, 43)
+                .addComponent(dodajPoljaPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dodajPanelLayout.createSequentialGroup()
+                .addContainerGap(55, Short.MAX_VALUE)
+                .addComponent(btnDodajPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(33, 33, 33))
         );
 
         javax.swing.GroupLayout innerPanelLayout = new javax.swing.GroupLayout(innerPanel);
@@ -241,6 +395,10 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
                     .addComponent(tblPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(naslovPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
+            .addGroup(innerPanelLayout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addComponent(dodajPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(65, Short.MAX_VALUE))
         );
         innerPanelLayout.setVerticalGroup(
             innerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -249,6 +407,8 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
                 .addComponent(naslovPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(tblPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(dodajPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -303,28 +463,84 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
         fillTable();
     }//GEN-LAST:event_btnPrikaziSveActionPerformed
 
+    private void btnDodajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDodajActionPerformed
+        // TODO add your handling code here:
+        Specijalizacija specijalizacija = new Specijalizacija();
+        specijalizacija.setNaziv(txtNaziv.getText().trim());
+        specijalizacija.setOpis(fldOpis.getText().trim());
+        try {
+            controller.ubaciSpecijalizacija(specijalizacija);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        JOptionPane.showMessageDialog(this, "Uspešno ubačena specijalizacija.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
+        try {
+            specijalizacije = controller.vratiListuSviSpecijalizacija();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+        }
+        
+        fillTable();
+    }//GEN-LAST:event_btnDodajActionPerformed
+
+    private void btnObrisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObrisiActionPerformed
+        // TODO add your handling code here:
+        Specijalizacija specijalizacija = null;
+        try{
+            specijalizacija = ((SpecijalizacijeTableModel) tblSpecijalizacije.getModel()).getSpecijalizacija(tblSpecijalizacije.getSelectedRow());
+        }catch(IndexOutOfBoundsException ex){
+            JOptionPane.showMessageDialog(this, "Niste odabralu specijalizaciju za brisanje.", "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        try {
+            controller.obrisiSpecijalizacija(specijalizacija);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        JOptionPane.showMessageDialog(this, "Uspešno obrisana specijalizacija.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
+        try {
+            specijalizacije = controller.vratiListuSviSpecijalizacija();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+        }
+        
+        fillTable();
+    }//GEN-LAST:event_btnObrisiActionPerformed
+
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnDodaj;
+    private javax.swing.JPanel btnDodajPanel;
+    private javax.swing.JButton btnObrisi;
     private javax.swing.JPanel btnPanel;
     private javax.swing.JButton btnPretrazi;
     private javax.swing.JButton btnPrikaziSve;
+    private javax.swing.JPanel dodajPanel;
+    private javax.swing.JPanel dodajPoljaPanel;
+    private javax.swing.JTextArea fldOpis;
     private javax.swing.JPanel frmPanel;
     private javax.swing.JPanel innerPanel;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblNaslov;
+    private javax.swing.JLabel lblNaziv;
+    private javax.swing.JLabel lblOpis;
     private javax.swing.JLabel lblPretraga;
     private javax.swing.JPanel naslovPanel;
+    private javax.swing.JPanel obrisiPanel;
     private javax.swing.JPanel panel;
     private javax.swing.JPanel pretraziPanel;
     private javax.swing.JPanel tblPanel;
     private javax.swing.JTable tblSpecijalizacije;
+    private javax.swing.JTextField txtNaziv;
     private javax.swing.JTextField txtPretrazi;
     // End of variables declaration//GEN-END:variables
 
     private void organization() {
         setTitle("Specijalizacije");
-        setLocationRelativeTo(getParent());
         
         panel.removeAll();
         panel.setLayout(new BorderLayout());
@@ -341,6 +557,7 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
         jScrollPane1.getViewport().setBackground(Color.WHITE);
         
         tblPanel.add(jScrollPane1, BorderLayout.CENTER);
+        tblPanel.add(obrisiPanel, BorderLayout.SOUTH);
         
         pretraziPanel.removeAll();
         pretraziPanel.setLayout(new BorderLayout());
@@ -360,8 +577,26 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
         pretraziPanel.add(frmPanel, BorderLayout.WEST);
         pretraziPanel.add(btnPanel, BorderLayout.EAST);
         
+        dodajPanel.removeAll();
+        dodajPanel.setLayout(new BorderLayout());
+        
+        fldOpis.setLineWrap(true);
+        fldOpis.setWrapStyleWord(true);
+        
+        dodajPoljaPanel.removeAll();
+        dodajPoljaPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 6));
+        
+        dodajPoljaPanel.add(lblNaziv);
+        dodajPoljaPanel.add(txtNaziv);
+        dodajPoljaPanel.add(lblOpis);
+        dodajPoljaPanel.add(jScrollPane2);
+        
+        dodajPanel.add(dodajPoljaPanel, BorderLayout.WEST);
+        dodajPanel.add(btnDodajPanel, BorderLayout.EAST);
+        
         innerPanel.add(pretraziPanel, BorderLayout.NORTH);
         innerPanel.add(tblPanel, BorderLayout.CENTER);
+        innerPanel.add(dodajPanel, BorderLayout.SOUTH);
         
         panel.add(naslovPanel, BorderLayout.NORTH);
         panel.add(innerPanel, BorderLayout.CENTER);
@@ -369,6 +604,7 @@ public class SpecijalizacijeForm extends javax.swing.JDialog {
         setContentPane(panel);
         
         pack();
+        setLocationRelativeTo(getParent());
     }
     
     private void fillTable(){

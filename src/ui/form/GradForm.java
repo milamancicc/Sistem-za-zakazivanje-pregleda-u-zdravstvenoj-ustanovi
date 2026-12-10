@@ -366,7 +366,6 @@ public class GradForm extends javax.swing.JDialog {
 
     private void organization() {
         setTitle("Gradovi");
-        setLocationRelativeTo(getParent());
         
         panel.removeAll();
         panel.setLayout(new BorderLayout());
@@ -419,6 +418,7 @@ public class GradForm extends javax.swing.JDialog {
         panel.add(innerPanel, BorderLayout.CENTER);
         
         setContentPane(panel);
+        setLocationRelativeTo(getParent());
     }
     
 

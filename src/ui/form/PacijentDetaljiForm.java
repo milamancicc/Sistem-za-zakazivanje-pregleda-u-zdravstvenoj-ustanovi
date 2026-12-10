@@ -462,7 +462,6 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void organization() {
-        setLocationRelativeTo(getParent());
         
         panel.removeAll();
         panel.setLayout(new BorderLayout());
@@ -512,6 +511,7 @@ public class PacijentDetaljiForm extends javax.swing.JDialog {
         panel.add(innerPanel, BorderLayout.CENTER);
         
         setContentPane(panel);
+        setLocationRelativeTo(getParent());
     }
     
     private void dodajRed(JPanel container, GridBagConstraints gbc, int red, JLabel label, JComponent comp) {

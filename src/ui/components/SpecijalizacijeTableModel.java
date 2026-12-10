@@ -6,7 +6,11 @@ package ui.components;
 
 import domain.Specijalizacija;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import javax.swing.table.AbstractTableModel;
+import logic.Controller;
 
 /**
  *
@@ -54,7 +58,41 @@ public class SpecijalizacijeTableModel extends AbstractTableModel {
     public Class<?> getColumnClass(int columnIndex) {
         return columnClasses[columnIndex];
     }
+
+    @Override
+    public boolean isCellEditable(int rowIndex, int columnIndex) {
+        return !(columnIndex == 0);
+    }
+
+    @Override
+    public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
+        Specijalizacija specijalizacija = specijalizacije.get(rowIndex);
+        String stariNaziv = specijalizacija.getNaziv();
+        String stariOpis = specijalizacija.getOpis();
+        switch(columnIndex){
+            case 1: 
+                specijalizacija.setNaziv((String) aValue);
+                break;
+            case 2: 
+                specijalizacija.setOpis((String) aValue);
+                break;
+            default: throw new AssertionError();
+        }
+        try {
+            Controller.getInstance().promeniSpecijalizacija(specijalizacija);
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null, ex.getMessage(), "Greška", JOptionPane.ERROR_MESSAGE);
+            specijalizacija.setNaziv(stariNaziv);
+            specijalizacija.setOpis(stariOpis);
+            return;
+        }
+        JOptionPane.showMessageDialog(null, "Uspešno promenjena specijalizacija", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
+    }
     
     
+    
+    public Specijalizacija getSpecijalizacija(int row){
+        return specijalizacije.get(row);
+    }
     
 }

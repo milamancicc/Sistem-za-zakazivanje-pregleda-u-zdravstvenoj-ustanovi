@@ -51,7 +51,8 @@ public class MainForm extends javax.swing.JFrame {
         
         lblDobrodosli.setText("Dobrodošli, dr " + doktor.getIme() + " " + doktor.getPrezime());
         lblSpecijalizacija.setText("Zvanje: " + doktor.getZvanje());
-        initTable(this.doktor);
+        menuMojNalog.setText(doktor.getIme() + " " + doktor.getPrezime());
+        initTable();
         fillCmb();
         makeDoubleClickListener();
     }
@@ -104,6 +105,7 @@ public class MainForm extends javax.swing.JFrame {
         itmUsluge = new javax.swing.JMenuItem();
         itmDodajUslugu = new javax.swing.JMenuItem();
         menuMojNalog = new javax.swing.JMenu();
+        itmNalog = new javax.swing.JMenuItem();
         itmOdjava = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -431,7 +433,7 @@ public class MainForm extends javax.swing.JFrame {
 
         menuPregled.setText("Pregledi");
 
-        itmKreirajPregled.setText("Kreiraj pregled");
+        itmKreirajPregled.setText("Dodaj pregled");
         itmKreirajPregled.setPreferredSize(new java.awt.Dimension(124, 30));
         itmKreirajPregled.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -504,7 +506,15 @@ public class MainForm extends javax.swing.JFrame {
 
         menuBar.add(menuUsluge);
 
-        menuMojNalog.setText("Moj nalog");
+        menuMojNalog.setText("menu");
+
+        itmNalog.setText("Moj nalog");
+        itmNalog.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                itmNalogActionPerformed(evt);
+            }
+        });
+        menuMojNalog.add(itmNalog);
 
         itmOdjava.setText("Odjava");
         itmOdjava.setPreferredSize(new java.awt.Dimension(85, 30));
@@ -538,6 +548,7 @@ public class MainForm extends javax.swing.JFrame {
     private void itmKreirajPregledActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmKreirajPregledActionPerformed
         // TODO add your handling code here:
         new KreirajPregledForm(this, true, this.doktor).setVisible(true);
+        initTable();
     }//GEN-LAST:event_itmKreirajPregledActionPerformed
 
     private void itmGradoviActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmGradoviActionPerformed
@@ -548,6 +559,7 @@ public class MainForm extends javax.swing.JFrame {
     private void itmSviPacijentiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmSviPacijentiActionPerformed
         // TODO add your handling code here:
         new PacijentiForm(this, rootPaneCheckingEnabled).setVisible(true);
+        initTable();
     }//GEN-LAST:event_itmSviPacijentiActionPerformed
 
     private void itmOdjavaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmOdjavaActionPerformed
@@ -574,7 +586,7 @@ public class MainForm extends javax.swing.JFrame {
 
     private void btnPrikaziSveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrikaziSveActionPerformed
         // TODO add your handling code here:
-        initTable(doktor);
+        initTable();
         txtPretraga.setText("");
         dpDatum.setDate(null);
         spinTrajanjeOd.setValue(0);
@@ -602,6 +614,11 @@ public class MainForm extends javax.swing.JFrame {
         new SpecijalizacijeForm(this, true).setVisible(true);
     }//GEN-LAST:event_itmSpecijalizacijeActionPerformed
 
+    private void itmNalogActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itmNalogActionPerformed
+        // TODO add your handling code here:
+        new DoktorForm(this, true, doktor).setVisible(true);
+    }//GEN-LAST:event_itmNalogActionPerformed
+
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -616,6 +633,7 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JMenuItem itmDodajUslugu;
     private javax.swing.JMenuItem itmGradovi;
     private javax.swing.JMenuItem itmKreirajPregled;
+    private javax.swing.JMenuItem itmNalog;
     private javax.swing.JMenuItem itmOdjava;
     private javax.swing.JMenuItem itmSpecijalizacije;
     private javax.swing.JMenuItem itmSviPacijenti;
@@ -647,7 +665,7 @@ public class MainForm extends javax.swing.JFrame {
     private javax.swing.JPanel zaglavljePanel;
     // End of variables declaration//GEN-END:variables
 
-    public void initTable(Doktor doktor) {
+    public void initTable() {
         try {
             pregledi = controller.vratiListuPregled(doktor);
             if(pregledi == null || pregledi.isEmpty()){
@@ -838,7 +856,7 @@ public class MainForm extends javax.swing.JFrame {
                     if(viewRow >= 0){
                         Pregled pregled = pregledi.get(tblPregledi.getSelectedRow());
                         new PregledDetaljiForm(MainForm.this, true, pregled, doktor).setVisible(true);
-                        initTable(doktor);
+                        initTable();
                     }
                 }
             }

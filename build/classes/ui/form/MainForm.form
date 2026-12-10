@@ -16,7 +16,7 @@
           <SubComponents>
             <MenuItem class="javax.swing.JMenuItem" name="itmKreirajPregled">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Kreiraj pregled"/>
+                <Property name="text" type="java.lang.String" value="Dodaj pregled"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[124, 30]"/>
                 </Property>
@@ -104,9 +104,17 @@
         </Menu>
         <Menu class="javax.swing.JMenu" name="menuMojNalog">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Moj nalog"/>
+            <Property name="text" type="java.lang.String" value="menu"/>
           </Properties>
           <SubComponents>
+            <MenuItem class="javax.swing.JMenuItem" name="itmNalog">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Moj nalog"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="itmNalogActionPerformed"/>
+              </Events>
+            </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="itmOdjava">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Odjava"/>

@@ -39,6 +39,13 @@ public class Specijalizacija {
     public void setOpis(String opis) {
         this.opis = opis;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(naziv);
+        return sb.toString();
+    }
     
     
 }

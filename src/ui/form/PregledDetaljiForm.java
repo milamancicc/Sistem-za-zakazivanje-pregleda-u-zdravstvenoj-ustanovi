@@ -456,7 +456,6 @@ public class PregledDetaljiForm extends javax.swing.JDialog {
 
     private void organization() {
         setTitle("Detalji pregleda");
-        setLocationRelativeTo(getParent());
         setSize(new Dimension(600, 800));
         
         panel.removeAll();
@@ -507,6 +506,10 @@ public class PregledDetaljiForm extends javax.swing.JDialog {
         
         panel.add(naslovPanel, BorderLayout.NORTH);
         panel.add(innerPanel, BorderLayout.CENTER);
+        
+        setContentPane(panel);
+        setLocationRelativeTo(getParent());
+        
     }
     
     private void dodajRed(JPanel target, GridBagConstraints gbc, int row,

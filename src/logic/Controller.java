@@ -8,6 +8,7 @@ import domain.Doktor;
 import domain.Grad;
 import domain.Pacijent;
 import domain.Pregled;
+import domain.SpecijalistickiPodaci;
 import domain.Specijalizacija;
 import domain.StavkaPregleda;
 import domain.Usluga;
@@ -57,6 +58,44 @@ public class Controller {
             databaseRepository.disconnect();
         }
         
+    }
+    
+    public void promeniDoktor(Doktor doktor) throws Exception{
+        if(doktor == null)
+            throw new Exception("Podaci o doktoru nisu prosleđeni.");
+        if(doktor.getIdDoktora() == null)
+            throw new Exception("Id doktora nije prosleđen");
+        if(doktor.getIme() == null || doktor.getIme().isEmpty())
+            throw new Exception("Ime doktora je obavezno.");
+        if(doktor.getPrezime()== null || doktor.getPrezime().isEmpty())
+            throw new Exception("Prezime doktora je obavezno.");
+        if(doktor.getKorisnickoIme()== null || doktor.getKorisnickoIme().isEmpty())
+            throw new Exception("Korisničko ime doktora je obavezno.");
+        try{
+            databaseRepository.connect();
+            databaseRepository.promeniDoktor(doktor);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public Doktor pretraziDoktor(Doktor doktor) throws Exception{
+        if(doktor == null)
+            throw new Exception("Podaci o doktoru nisu prosleđeni.");
+        if(doktor.getIdDoktora() == null)
+            throw new Exception("Id doktora nije prosleđen");
+        try{
+            databaseRepository.connect();
+            return databaseRepository.pretraziDoktor(doktor);
+        }catch(Exception ex){
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
     }
     
     public List<Pregled> vratiListuPregled(Doktor doktor) throws Exception{
@@ -121,6 +160,14 @@ public class Controller {
     public Pregled promeniPregled(Pregled pregled, List<StavkaPregleda> stavkePregleda) throws Exception{
         if(pregled == null)
             throw new Exception("Podaci o pregledu nisu prosleđeni.");
+        if(pregled.getPacijent() == null)
+            throw new Exception("Morate izabrati pacijenta.");
+        if(pregled.getOznakaOrdinacije() == null || pregled.getOznakaOrdinacije().isEmpty())
+            throw new Exception("Morate uneti oznaku ordinacije.");
+        if(pregled.getDatumIVreme() == null)
+            throw new Exception("Morate izabrati datum i vreme pregleda.");
+        if(LocalDateTime.now().isAfter(pregled.getDatumIVreme()))
+            throw new Exception("Datum mora biti u budućnosti.");
         int brojUsluga = 0;
         int ukupnoTrajanje = 0;
         
@@ -470,6 +517,149 @@ public class Controller {
             databaseRepository.connect();
             return databaseRepository.vratiListuSpecijalizacija(kriterijum);
         }catch(Exception ex){
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void ubaciSpecijalizacija(Specijalizacija specijalizacija) throws Exception{
+        if(specijalizacija == null)
+            throw new Exception("Podaci o specijalizaciji nisu prosleđeni.");
+        if(specijalizacija.getNaziv() == null || specijalizacija.getNaziv().isEmpty())
+            throw new Exception("Naziv specijalizacije je obavezan");
+        try{
+            databaseRepository.connect();
+            databaseRepository.ubaciSpecijalizacija(specijalizacija);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+        
+    }
+    
+    public void obrisiSpecijalizacija(Specijalizacija specijalizacija) throws Exception{
+        if(specijalizacija == null)
+            throw new Exception("Podaci o specijalizaciji nisu prosleđeni.");
+        if(specijalizacija.getIdSpecijalizacije() == null)
+            throw new Exception("Nije prosleđen id specijalizacije za brisanje.");
+        try{
+            databaseRepository.connect();
+            databaseRepository.obrisiSpecijalizacija(specijalizacija);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void promeniSpecijalizacija(Specijalizacija specijalizacija) throws Exception{
+        if(specijalizacija == null)
+            throw new Exception("Podaci o specijalizaciji nisu prosleđeni.");
+        if(specijalizacija.getIdSpecijalizacije() == null)
+            throw new Exception("Nije prosleđen id specijalizacije za menjanje.");
+        if(specijalizacija.getNaziv() == null || specijalizacija.getNaziv().isEmpty())
+            throw new Exception("Naziv specijalizacije je obavezan");
+        try{
+            databaseRepository.connect();
+            databaseRepository.promeniSpecijalizacija(specijalizacija);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public List<SpecijalistickiPodaci> vratiListuSpecijalistickiPodaci(Doktor doktor) throws Exception{
+        if(doktor == null)
+            throw new Exception("Podaci o doktoru nisu prosleđeni.");
+        if(doktor.getIdDoktora() == null)
+            throw new Exception("Nije prosleđen id doktora.");
+        try{
+            databaseRepository.connect();
+            return databaseRepository.vratiListuSpecijlistickiPodaci(doktor);
+        }catch(Exception ex){
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void ubaciSpecijalistickiPodaci(SpecijalistickiPodaci specijalistickiPodaci) throws Exception{
+        if(specijalistickiPodaci == null)
+            throw new Exception("Nisu prosleđeni specijalistički podaci.");
+        if(specijalistickiPodaci.getDoktor()== null)
+            throw new Exception("Nije prosleđen doktor.");
+        if(specijalistickiPodaci.getSpecijalizacija() == null)
+            throw new Exception("Nije odabrana specijalizacija.");
+        if(specijalistickiPodaci.getDoktor().getIdDoktora() == null)
+            throw new Exception("Nije prosleđen id doktora");
+        if(specijalistickiPodaci.getSpecijalizacija().getIdSpecijalizacije()== null)
+            throw new Exception("Nije prosleđen id specijalizacije");
+        if(specijalistickiPodaci.getGodinaPostizanja() > LocalDate.now().getYear())
+            throw new Exception("Neispravna godina postizanja.");
+        try{
+            databaseRepository.connect();
+            databaseRepository.ubaciSpecijalistickiPodaci(specijalistickiPodaci);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void obrisiSpecijalistickiPodaci(SpecijalistickiPodaci specijalistickiPodaci) throws Exception{
+        if(specijalistickiPodaci == null)
+            throw new Exception("Nisu prosleđeni specijalistički podaci.");
+        if(specijalistickiPodaci.getDoktor()== null)
+            throw new Exception("Nije prosleđen doktor.");
+        if(specijalistickiPodaci.getSpecijalizacija() == null)
+            throw new Exception("Nije odabrana specijalizacija.");
+        if(specijalistickiPodaci.getDoktor().getIdDoktora() == null)
+            throw new Exception("Nije prosleđen id doktora");
+        if(specijalistickiPodaci.getSpecijalizacija().getIdSpecijalizacije()== null)
+            throw new Exception("Nije prosleđen id specijalizacije");
+        
+        try{
+            databaseRepository.connect();
+            databaseRepository.obrisiSpecijalistickiPodaci(specijalistickiPodaci);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
+            throw ex;
+        }finally{
+            databaseRepository.disconnect();
+        }
+    }
+    
+    public void promeniSpecijalistickiPodaci(SpecijalistickiPodaci specijalistickiPodaci) throws Exception{
+        if(specijalistickiPodaci == null)
+            throw new Exception("Nisu prosleđeni specijalistički podaci.");
+        if(specijalistickiPodaci.getDoktor()== null)
+            throw new Exception("Nije prosleđen doktor.");
+        if(specijalistickiPodaci.getSpecijalizacija() == null)
+            throw new Exception("Nije odabrana specijalizacija.");
+        if(specijalistickiPodaci.getDoktor().getIdDoktora() == null)
+            throw new Exception("Nije prosleđen id doktora");
+        if(specijalistickiPodaci.getSpecijalizacija().getIdSpecijalizacije()== null)
+            throw new Exception("Nije prosleđen id specijalizacije");
+        if(specijalistickiPodaci.getGodinaPostizanja() > LocalDate.now().getYear())
+            throw new Exception("Neispravna godina postizanja.");
+        try{
+            databaseRepository.connect();
+            databaseRepository.promeniSPecijalistickiPodaci(specijalistickiPodaci);
+            databaseRepository.commit();
+        }catch(Exception ex){
+            databaseRepository.rollback();
             throw ex;
         }finally{
             databaseRepository.disconnect();

@@ -21,6 +21,8 @@ import java.awt.Insets;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComponent;
 import javax.swing.JOptionPane;
@@ -436,20 +438,25 @@ public class KreirajPregledForm extends javax.swing.JDialog {
 
     private void btnSacuvajActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSacuvajActionPerformed
         // TODO add your handling code here:
+        Pacijent pacijent = (Pacijent) cmbPacijenti.getSelectedItem();
+        String oznakaOrdinacije = txtOrdinacija.getText().trim();
+        String napomena = fldNapomena.getText().trim();
+        LocalDateTime datumIVreme;
+        try {
+            datumIVreme = preuzmiDatumIVreme();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        Pregled pregled = new Pregled();
+        pregled.setOznakaOrdinacije(oznakaOrdinacije);
+        pregled.setNapomena(napomena);
+        pregled.setPacijent(pacijent);
+        pregled.setDoktor(doktor);
+        pregled.setDatumIVreme(datumIVreme);
         try{
-            Pacijent pacijent = (Pacijent) cmbPacijenti.getSelectedItem();
-            String oznakaOrdinacije = txtOrdinacija.getText().trim();
-            String napomena = fldNapomena.getText().trim();
-            LocalDateTime datumIVreme = preuzmiDatumIVreme();
-            
-            Pregled pregled = new Pregled();
-            pregled.setOznakaOrdinacije(oznakaOrdinacije);
-            pregled.setNapomena(napomena);
-            pregled.setPacijent(pacijent);
-            pregled.setDoktor(doktor);
-            pregled.setDatumIVreme(datumIVreme);
-            
-            
+            controller.ubaciPregled(pregled);
             if(stavkePregleda != null){
                 for(StavkaPregleda sp:stavkePregleda){
                     sp.setPregled(pregled);
@@ -458,13 +465,13 @@ public class KreirajPregledForm extends javax.swing.JDialog {
                 controller.promeniPregled(pregled, stavkePregleda);
             }
             
-            JOptionPane.showMessageDialog(this, "Uspešno kreiran pregled.", "Kreiran pregled", JOptionPane.INFORMATION_MESSAGE);
             this.dispose();
-            ((MainForm)getParent()).initTable(doktor);
         }catch(Exception ex){
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Greska", JOptionPane.ERROR_MESSAGE);
+            return;
         }
-        
+        JOptionPane.showMessageDialog(this, "Uspešno kreiran pregled.", "Kreiran pregled", JOptionPane.INFORMATION_MESSAGE);
+
         
     }//GEN-LAST:event_btnSacuvajActionPerformed
 
@@ -577,7 +584,6 @@ public class KreirajPregledForm extends javax.swing.JDialog {
 
     private void organization() {
         setTitle("Novi pregled");
-        setLocationRelativeTo(getParent());
         
         panel.removeAll();
         panel.setLayout(new BorderLayout(0, 12));
@@ -652,6 +658,7 @@ public class KreirajPregledForm extends javax.swing.JDialog {
         panel.add(unesiPodatkePanel, BorderLayout.CENTER);
         
         setContentPane(panel);
+        setLocationRelativeTo(getParent());
     }
     
     private void dodajRed(JPanel target, GridBagConstraints gbc, int row, JComponent label, JComponent field, Insets insets){
